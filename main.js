@@ -29,13 +29,12 @@
   if (cio) cio.observe(cnt);
 
   /* scroll: progress bar, nav steps, parallax, statement */
-  var prog = $('#progress'), links = $$('#steps a'), secs = $$('[data-sec]'), imgs = $$('.collage img'), ticking = false;
+  var links = $$('#steps a'), secs = $$('[data-sec]'), imgs = $$('.collage img'), ticking = false;
   function onScroll() {
     var h = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
     var cur = -1;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); a.classList.toggle('seen', i < cur); });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur);  });
     if (!reduce) imgs.forEach(function (im) { im.style.transform = 'translateY(' + (-scrollY * parseFloat(im.dataset.speed)) + 'px)'; });
     var r = st.getBoundingClientRect();
     var p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (r.height + innerHeight * .3)));
