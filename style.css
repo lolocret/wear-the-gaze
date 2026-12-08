@@ -93,7 +93,7 @@ header.hero{min-height:100vh;padding-top:110px;padding-bottom:60px;display:flex;
 .refs .kind{text-align:right;color:var(--dim)}
 
 /* cards */
-.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
 .card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f5f5f7}
 .card img,.card .noimg{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .9s var(--ease),filter .6s}
 .card .noimg{display:grid;place-items:center;color:var(--dim);background:repeating-linear-gradient(45deg,#f5f5f7,#f5f5f7 10px,#ececf0 10px,#ececf0 20px)}
