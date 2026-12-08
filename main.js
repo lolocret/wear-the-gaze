@@ -92,7 +92,7 @@
   function size() { var r = stage.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; redraw(); }
   function dot(p) {
     var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 46);
-    g.addColorStop(0, 'rgba(217,32,60,.22)'); g.addColorStop(.5, 'rgba(228,138,155,.10)'); g.addColorStop(1, 'rgba(228,138,155,0)');
+    g.addColorStop(0, 'rgba(108,63,242,.30)'); g.addColorStop(.5, 'rgba(176,150,255,.14)'); g.addColorStop(1, 'rgba(176,150,255,0)');
     ctx.fillStyle = g; ctx.fillRect(p.x - 46, p.y - 46, 92, 92);
   }
   function redraw() { ctx.clearRect(0, 0, cv.width, cv.height); pts.forEach(dot); }
