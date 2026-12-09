@@ -68,7 +68,7 @@
   var texts = {
     1: 'Move over the timeline. Your cursor is the viewer’s eye.',
     2: 'The heatmap shows where your gaze lingered.',
-    3: 'The last avatar looks back. The viewer sees their own gaze.'
+    3: 'The last avatar wears the gaze and looks back. The viewer sees their own gaze.'
   };
   function setStep(k) {
     stage.classList.remove('s1', 's2', 's3'); stage.classList.add('s' + k);
