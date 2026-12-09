@@ -116,3 +116,6 @@ footer p{max-width:90ch;margin-top:10px}
 
 a.num{color:inherit;text-decoration:none;transition:opacity .3s}
 a.num:hover{opacity:.55}
+
+.tile img.contain{object-fit:contain;padding:24px 24px 110px}
+.tile:hover img.contain{opacity:1;transform:scale(1.03)}
