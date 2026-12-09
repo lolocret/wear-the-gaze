@@ -119,3 +119,22 @@ a.num:hover{opacity:.55}
 
 .tile img.contain{object-fit:contain;padding:24px 24px 110px}
 .tile:hover img.contain{opacity:1;transform:scale(1.03)}
+
+/* colour accents */
+:root{--c1:#ff3d9a;--c2:#8b5cf6;--c3:#22b8ff;--c4:#ff8a3d;--grad:linear-gradient(100deg,var(--c1),var(--c2) 40%,var(--c3) 75%,var(--c4))}
+.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:130% 100%}
+.tag{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.statement span.on{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-attachment:fixed}
+.one.angle{margin-top:30px;border-left:4px solid var(--c2);padding-left:20px;border-image:var(--grad) 1}
+.dark .one.angle b{color:var(--c1)}
+.lnk{text-decoration-color:var(--c1)}
+.refs .lk .lnk,.fact .lnk{text-decoration-color:var(--c3)}
+.fact .num{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+a.num{color:transparent}
+.refs .rt b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.refs .rt p i{color:var(--c3);font-style:normal;font-weight:600}
+.tile small{color:var(--c1)}
+.nav a:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+footer .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{border-image:var(--grad) 1;border-top-width:2px}
+@media (prefers-reduced-motion:reduce){.statement span{opacity:1}}
