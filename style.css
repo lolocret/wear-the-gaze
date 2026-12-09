@@ -138,3 +138,6 @@ a.num{color:transparent}
 footer .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .meta{border-image:var(--grad) 1;border-top-width:2px}
 @media (prefers-reduced-motion:reduce){.statement span{opacity:1}}
+
+.one.def{margin-top:30px;font-size:clamp(17px,1.8vw,21px)}
+.dark .one.def b{color:var(--c3)}
