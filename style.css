@@ -41,7 +41,7 @@ h2{font-size:clamp(44px,8vw,110px);line-height:.95;font-weight:700;letter-spacin
 .refs small{display:block;font-size:15px;font-weight:600;color:var(--g);margin:8px 0 18px}
 .refs p{font-size:clamp(17px,1.7vw,21px);line-height:1.4;max-width:34em;margin-top:8px;color:#d4d4d4}
 .refs i{font-style:normal;font-weight:700;color:var(--w)}
-img.bw{filter:grayscale(1) contrast(1.08)}
+img.bw{filter:saturate(1.05) contrast(1.04)}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px;margin:40px -28px 0;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .tile{position:relative;flex:0 0 min(320px,74vw);aspect-ratio:3/4;scroll-snap-align:start;overflow:hidden;background:var(--k);color:#fff;display:flex;align-items:flex-end}
