@@ -26,9 +26,9 @@ function init() {
 
   // reference: dreamy pink doll, long straight pink hair, pale horns, closed eyes with white lashes, tongue out
   const M = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.4 }, o || {}));
-  const skin = M(0xf8e2dc, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+  const skin = M(0xf8e2dc, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.35, emissive: 0xf5cfcb, emissiveIntensity: 0.14 });
   const hair = M(0xee6f90, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  const horn = M(0xe6eff7, { roughness: 0.25, clearcoat: 1 });
+  const horn = M(0xf3f8fc, { roughness: 0.3, clearcoat: 1, emissive: 0xdfe8f0, emissiveIntensity: 0.35 });
   const patch = M(0xe0ebf1, { roughness: 0.5, clearcoat: 0.3 });
   const noseM = M(0xf4c6c4, { roughness: 0.4, clearcoat: 0.6 });
   const lip = M(0xf49bb3, { roughness: 0.25, clearcoat: 1 });
@@ -36,7 +36,7 @@ function init() {
   const tongueM = M(0xe94a63, { roughness: 0.2, clearcoat: 1 });
   const lineM = M(0xc25a76, { roughness: 0.5 });
   const lashM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, side: THREE.DoubleSide });
-  const blushM = M(0xf26f93, { roughness: 0.9, transparent: true, opacity: 0.55 });
+  const blushM = M(0xf26f93, { roughness: 0.9, transparent: true, opacity: 0.4 });
   function softTex(r, g, b, a) {
     const c = document.createElement('canvas'); c.width = 256; c.height = 128;
     const x = c.getContext('2d'); x.scale(1, 0.5);
@@ -69,17 +69,17 @@ function init() {
 
   // head + pale forehead patch
   add(S(1), skin, [0, 0, 0], [1, 0.9, 0.95]);
-  add(S(0.42), patch, [0, 0.55, 0.74], [1.35, 0.55, 0.3], [-0.25, 0, 0]);
+  add(S(0.42), patch, [0, 0.5, 0.71], [1.3, 0.45, 0.12], [-0.3, 0, 0]);
   // hair: long straight pink hair with a centre parting
   add(S(1.12), hair, [0, 0.1, -0.38], [1.08, 1, 1.08]);
   add(S(1), hair, [0, -1.15, -0.55], [1.12, 2.3, 0.7]);
   for (const s of [-1, 1]) {
     add(S(0.5), hair, [s * 1.0, -0.6, -0.02], [0.5, 1.75, 0.55], [0, 0, s * 0.05]);
-    add(S(0.5), hair, [s * 0.5, 0.8, 0.36], [1.0, 0.72, 0.5], [0.5, 0, -s * 0.35]);
+    add(S(0.5), hair, [s * 0.52, 0.78, 0.3], [0.9, 0.6, 0.45], [0.5, 0, -s * 0.35]);
   }
   // pale horns
   for (const s of [-1, 1]) {
-    add(new THREE.ConeGeometry(0.2, 0.85, 28), horn, [s * 0.56, 1.1, 0.12], null, [0.1, 0, -s * 0.4]);
+    add(new THREE.ConeGeometry(0.17, 0.66, 28), horn, [s * 0.6, 1.02, 0.12], null, [0.1, 0, -s * 0.42]);
   }
   // face
   for (const s of [-1, 1]) {
