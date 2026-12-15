@@ -84,15 +84,12 @@ function init() {
     halo.renderOrder = 2;
     add(S(0.3), dark, [s * 0.04, 0, 0.05], [1.0, 0.4, 0.3], [0, 0, s * 0.35], eye);
     add(new THREE.CapsuleGeometry(0.01, 0.22, 4, 8), white, [-s * 0.01, -0.03, 0.11], null, [0, 0, Math.PI / 2 + s * 0.35], eye);
-    // curved, glossy blade lashes, irregular and different on each eye (like the reference)
-    // [angle deg from outward, length, half-width, curl, start offset along the smudge]
-    const blades = s < 0
-      ? [[78, 0.28, 0.02, 0.04, -0.02], [58, 0.52, 0.03, 0.05, 0], [38, 0.84, 0.095, 0.1, 0.02], [18, 0.5, 0.035, 0.04, 0.01], [-2, 0.7, 0.045, 0.06, 0.03], [-22, 0.46, 0.03, 0.05, 0.02], [-42, 0.3, 0.02, 0.04, 0.04]]
-      : [[48, 0.26, 0.02, 0.04, -0.03], [30, 0.42, 0.03, 0.05, -0.01], [10, 0.74, 0.05, 0.06, 0.01], [-4, 0.92, 0.07, 0.04, 0.03], [-16, 0.6, 0.04, 0.05, 0.02], [-30, 0.5, 0.035, 0.06, 0.04], [-54, 0.34, 0.025, 0.05, 0.05]];
-    blades.forEach(([deg, len, w, curl, off]) => {
+    // curved, glossy blade lashes: [angle deg from outward, length, half-width, curl]
+    const blades = [[-34, 0.4, 0.022, 0.04], [-14, 0.54, 0.03, 0.05], [6, 0.66, 0.04, 0.07], [26, 0.74, 0.06, 0.09], [46, 0.58, 0.04, 0.08], [66, 0.4, 0.025, 0.06]];
+    blades.forEach(([deg, len, w, curl]) => {
       const ang = (deg * Math.PI) / 180 + 0.17;
       const m = new THREE.Mesh(bladeGeo(len, w, curl), darkBlade);
-      m.position.set(s * (0.24 - off), 0.06 - off * 0.5, 0.1);
+      m.position.set(s * 0.24, 0.06, 0.1);
       m.rotation.z = s > 0 ? ang : Math.PI - ang;
       m.scale.y = s;
       eye.add(m);
