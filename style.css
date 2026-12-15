@@ -285,6 +285,19 @@ footer p{color:rgba(255,255,255,.65)}
 footer p:first-child{color:#fff}
 img.bw{filter:none}
 
+/* palette from the moodboard photos: baby blue, powder pink, silver, skin tone, black. No yellow/mint. */
+:root{--ink:#17141c;--ink2:rgba(23,20,28,.7);--line:rgba(23,20,28,.18);
+  --pink:#f4c3dc;--pink2:#f9e3ee;--blue:#bcd9f3;--blue2:#dcebf9;
+  --butter:#dde2ea;--butter2:#eceff4;--mint:#a9cdee;--mint2:#e3eef9;
+  --peach:#ead2c4;--lilac:#efc9dd;--lilac2:#f8e8f1;--hot:#e58bbd}
+#top{background:linear-gradient(155deg,#cfe3f7 0%,#f1f4f9 50%,#f6cfe2 100%)}
+#timeline{background:var(--blue2)}
+#avatars{background:#f3e4da}
+#jury{background:var(--butter2)}
+.one.liner{background:var(--butter)}
+.one.angle{background:var(--blue)}
+footer{background:var(--ink)}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
