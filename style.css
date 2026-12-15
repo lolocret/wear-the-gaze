@@ -180,6 +180,56 @@ footer p:first-child{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight
 .refs .lk .lnk{display:inline-block;background:#fff;text-decoration:none;padding:7px 18px;border-radius:99px;box-shadow:0 5px 12px rgba(42,23,64,.1)}
 .refs .lk .lnk:hover{background:var(--ink);color:#fff;opacity:1}
 
+/* more colour: bubblegum pink, baby blue, chrome, ink (moodboard) */
+:root{--pink:#ffb3dd;--pink2:#ffd0ea;--hot:#ff7cc6;--blue:#a9d4fb;--blue2:#bcdcfb;--lilac:#c9b8f2;--lilac2:#dccffa;--mint:#b4ecd0;--mint2:#c9f1de;--butter:#ffe99a;--butter2:#fff0b0;--peach:#ffcfb0;--chrome:linear-gradient(135deg,#fafbfd,#c7cfdc 55%,#f4f6fa)}
+#top{background:linear-gradient(150deg,#a9d4fb 0%,#d6c6f6 45%,#ffb3dd 100%)}
+#question{background:var(--blue2)}
+#why{background:var(--pink2)}
+#gaze{background:var(--butter2)}
+#references{background:var(--lilac2)}
+#timeline{background:var(--mint2)}
+#avatars{background:var(--peach)}
+#jury{background:#cfe0fb}
+footer{background:var(--hot);color:var(--ink)}
+footer p{color:var(--ink)}
+.hero::before{background:radial-gradient(circle at 32% 28%,#fff 0,#ffd0ea 18%,#ff7cc6 75%);box-shadow:inset -14px -18px 40px rgba(180,40,120,.25)}
+.hero::after{background:radial-gradient(circle at 32% 28%,#fff 0,#d4eafe 20%,#6fb2f2 78%);box-shadow:inset -10px -14px 30px rgba(30,90,170,.25)}
+.hero h1::before,.hero h1::after{content:none}
+.hero .wrap::before{content:"";position:absolute;left:62%;top:-34vh;width:min(14vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#fff3b8 25%,#ffd24d 80%);box-shadow:inset -8px -10px 22px rgba(190,130,0,.25)}
+.hero .wrap::after{content:"";position:absolute;left:8%;top:-40vh;width:min(9vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#d9f7e8 25%,#7fdcae 80%);box-shadow:inset -6px -8px 18px rgba(20,120,70,.25)}
+.hero .meta span{background:#fff}
+#question .statement{background:var(--pink)}
+.one.angle{background:var(--lilac)}
+.one.liner{background:var(--butter)}
+#question .tag{background:#fff}
+#why .tag{background:var(--hot)}
+#gaze .tag{background:var(--blue)}
+#references .tag{background:var(--hot)}
+#timeline .tag{background:var(--pink)}
+#avatars .tag{background:var(--butter)}
+#jury .tag{background:var(--pink)}
+.refs li:nth-child(6n+1){background:var(--pink)}
+.refs li:nth-child(6n+2){background:var(--blue)}
+.refs li:nth-child(6n+3){background:var(--butter)}
+.refs li:nth-child(6n+4){background:var(--mint)}
+.refs li:nth-child(6n+5){background:var(--peach)}
+.refs li:nth-child(6n+6){background:var(--lilac)}
+.refs small{background:#fff}
+#gaze .two>div:first-child{background:var(--blue)}
+#gaze .two>div:last-child{background:var(--pink)}
+.fact{background:var(--pink)}
+.fact .num{color:var(--ink)}
+.tile small{color:var(--hot)}
+.ctrl button{background:var(--pink)}
+.ctrl button:hover{background:var(--hot)}
+.steps button b{background:var(--blue)}
+.steps button:nth-child(2) b{background:var(--pink)}
+.steps button:nth-child(3) b{background:var(--butter)}
+.stage{box-shadow:0 18px 40px rgba(42,23,64,.2)}
+.nav{background:var(--chrome)}
+.tile{box-shadow:0 12px 26px rgba(42,23,64,.18)}
+.hint{background:var(--hot)}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
@@ -187,7 +237,7 @@ footer p:first-child{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight
   html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
   .nav,.ctrl,.hint,.steps,.walk,.say,#heat{display:none!important}
   section,.dark,footer,#top{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;overflow:visible!important}
-  .hero::before,.hero::after{display:none}
+  .hero::before,.hero::after,.hero .wrap::before,.hero .wrap::after{display:none!important}
   .hero .meta span,.tag{background:none!important;padding:0!important}
   .refs li{background:none!important;padding:14pt 0!important;border-radius:0!important;border-bottom:1px solid #ccc}
   .refs img,.refs .noimg{border-radius:0}
