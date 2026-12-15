@@ -32,7 +32,8 @@ function init() {
   const blush = M(0xf6a6c6, { roughness: 0.8, transparent: true, opacity: 0.75 });
   const lip = M(0xe48aa8, { roughness: 0.25, clearcoat: 1 });
   const white = M(0xffffff, { roughness: 0.15, clearcoat: 1 });
-  const iris = M(0x6fa8e6, { roughness: 0.2, clearcoat: 1 });
+  const iris = M(0x3f78c8, { roughness: 0.2, clearcoat: 1 });
+  const iris2 = M(0x9fd0ff, { roughness: 0.2, clearcoat: 1 });
   const irises = [];
   let px = 0, py = 0;
   addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
@@ -61,14 +62,17 @@ function init() {
   }
   // face
   for (const s of [-1, 1]) {
-    // eyes: white, blue iris, pupil, glint. The iris follows the pointer (the gaze).
-    const eye = new THREE.Group(); eye.position.set(s * 0.36, 0.03, 0.84); av.add(eye);
-    add(S(0.19), white, [0, 0, 0], [1, 1.12, 0.55], null, eye);
-    const look = new THREE.Group(); look.position.z = 0.085; eye.add(look); irises.push(look);
-    add(S(0.105), iris, [0, 0, 0], [1, 1, 0.4], null, look);
-    add(S(0.06), dark, [0, 0, 0.03], [1, 1, 0.3], null, look);
-    add(S(0.026), white, [0.04, 0.05, 0.06], [1, 1, 0.5], null, look);
-    add(new THREE.CapsuleGeometry(0.028, 0.3, 6, 12), dark, [s * 0.36, 0.26, 0.86], null, [0, 0, Math.PI / 2 + s * 0.28]);
+    // anime eyes: big glossy iris, two glints, thick upper lash. The iris follows the pointer.
+    const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); eye.rotation.z = -s * 0.08; av.add(eye);
+    add(S(0.25), white, [0, 0, 0], [0.95, 1.3, 0.5], null, eye);
+    const look = new THREE.Group(); look.position.z = 0.09; eye.add(look); irises.push(look);
+    add(S(0.18), iris, [0, 0, 0], [1, 1.3, 0.4], null, look);
+    add(S(0.115), iris2, [0, -0.05, 0.03], [1, 1.2, 0.3], null, look);
+    add(S(0.075), dark, [0, 0, 0.05], [0.9, 1.25, 0.3], null, look);
+    add(S(0.055), white, [-0.065, 0.09, 0.07], [1, 1, 0.5], null, look);
+    add(S(0.026), white, [0.07, -0.08, 0.07], [1, 1, 0.5], null, look);
+    add(new THREE.TorusGeometry(0.25, 0.036, 8, 28, Math.PI), dark, [0, 0.02, 0.1], [0.95, 1.3, 0.6], [0, 0, 0.05], eye);
+    add(new THREE.CapsuleGeometry(0.022, 0.12, 4, 8), dark, [s * 0.25, 0.1, 0.1], null, [0, 0, -s * 0.9], eye);
     add(S(0.17), blush, [s * 0.56, -0.2, 0.74], [1, 0.6, 0.3], [0, s * 0.55, 0]);
   }
   add(S(0.1), skin, [0, -0.14, 0.95], [1, 0.8, 0.8]);
@@ -113,7 +117,7 @@ function init() {
     av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
     av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     av.rotation.x = 0.06;
-    irises.forEach((g) => { g.position.x += (px * 0.07 - g.position.x) * 0.15; g.position.y += (-py * 0.06 - g.position.y) * 0.15; });
+    irises.forEach((g) => { g.position.x += (px * 0.05 - g.position.x) * 0.15; g.position.y += (-py * 0.05 - g.position.y) * 0.15; });
     cv.style.zIndex = p > 0.35 ? 6 : 0;
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
