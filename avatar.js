@@ -139,7 +139,7 @@ function init() {
     av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     av.rotation.x = 0.06;
     irises.forEach((g) => { g.position.x += (px * 0.05 - g.position.x) * 0.15; g.position.y += (-py * 0.05 - g.position.y) * 0.15; });
-    cv.style.zIndex = p > 0.35 ? 6 : 0;
+    cv.style.zIndex = scrollY > 12 ? 6 : 0;
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
