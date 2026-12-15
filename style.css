@@ -298,11 +298,15 @@ img.bw{filter:none}
 .one.angle{background:var(--blue)}
 footer{background:var(--ink)}
 
+.avatar3d{position:fixed;inset:0;pointer-events:none;z-index:0}
+@media (max-width:820px){.avatar3d{opacity:.95}}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
+  .avatar3d{display:none!important}
   .nav,.ctrl,.hint,.steps,.walk,.say,#heat{display:none!important}
   section,.dark,footer,#top{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;overflow:visible!important}
   .hero::before,.hero::after,.hero .wrap::before,.hero .wrap::after{display:none!important}
