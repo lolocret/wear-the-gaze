@@ -31,7 +31,7 @@ function init() {
   const horn = M(0xf3f8fc, { roughness: 0.3, clearcoat: 1, emissive: 0xdfe8f0, emissiveIntensity: 0.35 });
   const patch = M(0xe0ebf1, { roughness: 0.5, clearcoat: 0.3 });
   const noseM = M(0xf4c6c4, { roughness: 0.4, clearcoat: 0.6 });
-  const lip = M(0xf49bb3, { roughness: 0.25, clearcoat: 1 });
+  const lip = M(0xf08aa6, { roughness: 0.2, clearcoat: 1 });
   const mouthIn = M(0x7a1830, { roughness: 0.5 });
   const tongueM = M(0xe94a63, { roughness: 0.2, clearcoat: 1 });
   const lineM = M(0xc25a76, { roughness: 0.5 });
@@ -99,11 +99,10 @@ function init() {
     add(S(0.27), blushM, [s * 0.5, -0.2, 0.75], [1, 0.55, 0.25], [0, s * 0.55, 0]);
   }
   add(S(0.06), noseM, [0, -0.14, 0.95], [1, 0.8, 0.8]);
-  // mouth open, tongue out
-  add(S(0.12), lip, [0, -0.4, 0.82], [1.5, 0.5, 0.55]);
-  add(S(0.1), mouthIn, [0, -0.47, 0.8], [1.3, 0.9, 0.4]);
-  add(S(0.1), lip, [0, -0.54, 0.81], [1.3, 0.45, 0.5]);
-  add(new THREE.CapsuleGeometry(0.065, 0.2, 6, 12), tongueM, [0.01, -0.64, 0.84], [1, 1, 0.55], [-0.15, 0, 0]);
+  // plump closed lips
+  add(S(0.14), lip, [0, -0.42, 0.83], [1.5, 0.55, 0.6]);
+  add(S(0.15), lip, [0, -0.505, 0.82], [1.45, 0.72, 0.65]);
+  add(new THREE.CapsuleGeometry(0.008, 0.2, 4, 8), mouthIn, [0, -0.457, 0.9], null, [0, 0, Math.PI / 2]);
   scene.add(av);
 
   const ease = (t) => t * t * (3 - 2 * t);
