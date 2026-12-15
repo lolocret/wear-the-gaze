@@ -20,30 +20,33 @@ function init() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
   camera.position.z = 7;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xf4c3dc, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(3, 4, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbcd9f3, 1.4); rim.position.set(-4, 1, -3); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff0f5, 0xf0a0c0, 1.25));
+  const key = new THREE.DirectionalLight(0xfff6f8, 2.1); key.position.set(3, 4, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff8fb5, 1.5); rim.position.set(-4, 1, -3); scene.add(rim);
 
+  // reference: dreamy pink doll, long straight pink hair, pale horns, closed eyes with white lashes, tongue out
   const M = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.4 }, o || {}));
-  const skin = M(0xf2cdbd, { roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 });
-  const hair = M(0xd6e6fa, { roughness: 0.5, clearcoat: 0.3 });
-  const bow = M(0x7fb4ee, { roughness: 0.25, clearcoat: 1 });
-  const dark = M(0x0b0a0e, { roughness: 0.25, clearcoat: 1 });
-  const sc = document.createElement('canvas'); sc.width = 256; sc.height = 128;
-  const sx = sc.getContext('2d'); sx.scale(1, 0.5);
-  const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  sg.addColorStop(0, 'rgba(10,8,14,.95)'); sg.addColorStop(0.45, 'rgba(10,8,14,.55)'); sg.addColorStop(1, 'rgba(10,8,14,0)');
-  sx.fillStyle = sg; sx.fillRect(0, 0, 256, 256);
-  const smudgeTex = new THREE.CanvasTexture(sc); smudgeTex.colorSpace = THREE.SRGBColorSpace;
-  const smudgeMat = new THREE.MeshBasicMaterial({ map: smudgeTex, transparent: true, depthWrite: false });
-  const blush = M(0xf6a6c6, { roughness: 0.8, transparent: true, opacity: 0.75 });
-  const lip = M(0xe48aa8, { roughness: 0.25, clearcoat: 1 });
-  const white = M(0xffffff, { roughness: 0.15, clearcoat: 1 });
-  const iris = M(0x3f78c8, { roughness: 0.2, clearcoat: 1 });
-  const iris2 = M(0x9fd0ff, { roughness: 0.2, clearcoat: 1 });
-  const irises = [];
-  let px = 0, py = 0;
-  addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  const skin = M(0xf8e2dc, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+  const hair = M(0xee6f90, { roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const horn = M(0xe6eff7, { roughness: 0.25, clearcoat: 1 });
+  const patch = M(0xe0ebf1, { roughness: 0.5, clearcoat: 0.3 });
+  const noseM = M(0xf4c6c4, { roughness: 0.4, clearcoat: 0.6 });
+  const lip = M(0xf49bb3, { roughness: 0.25, clearcoat: 1 });
+  const mouthIn = M(0x7a1830, { roughness: 0.5 });
+  const tongueM = M(0xe94a63, { roughness: 0.2, clearcoat: 1 });
+  const lineM = M(0xc25a76, { roughness: 0.5 });
+  const lashM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, side: THREE.DoubleSide });
+  const blushM = M(0xf26f93, { roughness: 0.9, transparent: true, opacity: 0.55 });
+  function softTex(r, g, b, a) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const x = c.getContext('2d'); x.scale(1, 0.5);
+    const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, `rgba(${r},${g},${b},${a})`); gr.addColorStop(0.5, `rgba(${r},${g},${b},${a * 0.5})`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+  }
+  const lidShade = softTex(240, 100, 140, 0.55);
 
   function bladeGeo(L, w, c) {
     const sh = new THREE.Shape();
@@ -51,9 +54,8 @@ function init() {
     sh.quadraticCurveTo(L * 0.45, -w * 0.55 + c * 0.2, L, c);
     sh.quadraticCurveTo(L * 0.5, w * 1.0 + c * 0.9, 0, w);
     sh.closePath();
-    return new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false, curveSegments: 20 });
+    return new THREE.ExtrudeGeometry(sh, { depth: 0.015, bevelEnabled: false, curveSegments: 16 });
   }
-  const darkBlade = new THREE.MeshPhysicalMaterial({ color: 0x0b0a0e, roughness: 0.2, clearcoat: 1, side: THREE.DoubleSide });
   const av = new THREE.Group();
   const add = (geo, mat, pos, scl, rot, parent) => {
     const m = new THREE.Mesh(geo, mat);
@@ -65,52 +67,43 @@ function init() {
   };
   const S = (r) => new THREE.SphereGeometry(r, 48, 32);
 
-  // head
+  // head + pale forehead patch
   add(S(1), skin, [0, 0, 0], [1, 0.9, 0.95]);
-  // hair: back mass, long fall, side flaps, bangs
+  add(S(0.42), patch, [0, 0.55, 0.74], [1.35, 0.55, 0.3], [-0.25, 0, 0]);
+  // hair: long straight pink hair with a centre parting
   add(S(1.12), hair, [0, 0.1, -0.38], [1.08, 1, 1.08]);
-  add(S(1), hair, [0, -0.75, -0.6], [1.05, 1.5, 0.7]);
+  add(S(1), hair, [0, -1.15, -0.55], [1.12, 2.3, 0.7]);
   for (const s of [-1, 1]) {
-    add(S(0.55), hair, [s * 1.05, -0.35, -0.05], [0.55, 1.1, 0.5], [0, 0, s * 0.15]);
+    add(S(0.5), hair, [s * 1.0, -0.6, -0.02], [0.5, 1.75, 0.55], [0, 0, s * 0.05]);
+    add(S(0.5), hair, [s * 0.5, 0.8, 0.36], [1.0, 0.72, 0.5], [0.5, 0, -s * 0.35]);
   }
-  for (let i = -2; i <= 2; i++) {
-    add(S(0.3), hair, [i * 0.27, 0.64 - Math.abs(i) * 0.04, 0.62 - Math.abs(i) * 0.1], [1, 1.1, 0.5], [0.4, 0, -i * 0.08]);
+  // pale horns
+  for (const s of [-1, 1]) {
+    add(new THREE.ConeGeometry(0.2, 0.85, 28), horn, [s * 0.56, 1.1, 0.12], null, [0.1, 0, -s * 0.4]);
   }
   // face
   for (const s of [-1, 1]) {
-    // closed eye, like the reference: long slanted smudge + wide blade lashes grouped on the outer side
     const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); eye.rotation.y = s * 0.38; av.add(eye);
-    const halo = add(new THREE.PlaneGeometry(0.8, 0.44), smudgeMat, [s * 0.04, 0, 0.09], null, [0, 0, s * 0.35], eye);
-    halo.renderOrder = 2;
-    add(S(0.3), dark, [s * 0.04, 0, 0.05], [1.0, 0.4, 0.3], [0, 0, s * 0.35], eye);
-    add(new THREE.CapsuleGeometry(0.01, 0.22, 4, 8), white, [-s * 0.01, -0.03, 0.11], null, [0, 0, Math.PI / 2 + s * 0.35], eye);
-    // curved, glossy blade lashes: [angle deg from outward, length, half-width, curl]
-    const blades = [[-34, 0.4, 0.022, 0.04], [-14, 0.54, 0.03, 0.05], [6, 0.66, 0.04, 0.07], [26, 0.74, 0.06, 0.09], [46, 0.58, 0.04, 0.08], [66, 0.4, 0.025, 0.06]];
-    blades.forEach(([deg, len, w, curl]) => {
-      const ang = (deg * Math.PI) / 180 + 0.17;
-      const m = new THREE.Mesh(bladeGeo(len, w, curl), darkBlade);
-      m.position.set(s * 0.24, 0.06, 0.1);
+    const sh = add(new THREE.PlaneGeometry(0.8, 0.42), lidShade, [0, -0.02, 0.085], null, [0, 0, s * 0.1], eye); sh.renderOrder = 2;
+    add(new THREE.TorusGeometry(0.2, 0.014, 8, 28, Math.PI), lineM, [0, 0.05, 0.1], [1, 0.45, 1], [0, 0, Math.PI + s * 0.1], eye);
+    // soft white feathery lashes at the outer corner: [angle deg, length, half-width, curl]
+    const lashes = [[-38, 0.2, 0.011, 0.03], [-24, 0.28, 0.013, 0.03], [-10, 0.34, 0.015, 0.035], [4, 0.4, 0.016, 0.04], [18, 0.38, 0.015, 0.04], [32, 0.32, 0.013, 0.035], [46, 0.26, 0.012, 0.03], [58, 0.2, 0.01, 0.03]];
+    lashes.forEach(([deg, len, w, curl]) => {
+      const ang = (deg * Math.PI) / 180 + 0.1;
+      const m = new THREE.Mesh(bladeGeo(len, w, curl), lashM);
+      m.position.set(s * 0.19, 0.01, 0.1);
       m.rotation.z = s > 0 ? ang : Math.PI - ang;
       m.scale.y = s;
       eye.add(m);
     });
-    add(S(0.17), blush, [s * 0.56, -0.2, 0.74], [1, 0.6, 0.3], [0, s * 0.55, 0]);
+    add(S(0.27), blushM, [s * 0.5, -0.2, 0.75], [1, 0.55, 0.25], [0, s * 0.55, 0]);
   }
-  add(S(0.1), skin, [0, -0.14, 0.95], [1, 0.8, 0.8]);
-  add(S(0.13), lip, [0, -0.41, 0.84], [1.5, 0.6, 0.6]);
-  add(S(0.13), lip, [0, -0.48, 0.83], [1.3, 0.6, 0.6]);
-  // small horns
-  for (const s of [-1, 1]) {
-    add(new THREE.ConeGeometry(0.1, 0.5, 20), skin, [s * 0.42, 0.9, 0.32], null, [0.35, 0, -s * 0.4]);
-  }
-  // bows
-  for (const s of [-1, 1]) {
-    const g = new THREE.Group();
-    g.position.set(s * 0.72, 1.02, 0.05); g.rotation.z = -s * 0.35; av.add(g);
-    add(S(0.3), bow, [-0.3, 0, 0], [1.1, 0.8, 0.4], [0, 0, 0.5], g);
-    add(S(0.3), bow, [0.3, 0, 0], [1.1, 0.8, 0.4], [0, 0, -0.5], g);
-    add(S(0.12), bow, [0, 0, 0.03], null, null, g);
-  }
+  add(S(0.06), noseM, [0, -0.14, 0.95], [1, 0.8, 0.8]);
+  // mouth open, tongue out
+  add(S(0.12), lip, [0, -0.4, 0.82], [1.5, 0.5, 0.55]);
+  add(S(0.1), mouthIn, [0, -0.47, 0.8], [1.3, 0.9, 0.4]);
+  add(S(0.1), lip, [0, -0.54, 0.81], [1.3, 0.45, 0.5]);
+  add(new THREE.CapsuleGeometry(0.065, 0.2, 6, 12), tongueM, [0.01, -0.64, 0.84], [1, 1, 0.55], [-0.15, 0, 0]);
   scene.add(av);
 
   const ease = (t) => t * t * (3 - 2 * t);
@@ -138,7 +131,6 @@ function init() {
     av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
     av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     av.rotation.x = 0.06;
-    irises.forEach((g) => { g.position.x += (px * 0.05 - g.position.x) * 0.15; g.position.y += (-py * 0.05 - g.position.y) * 0.15; });
     cv.style.zIndex = scrollY > 12 ? 6 : 0;
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
