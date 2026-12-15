@@ -63,19 +63,20 @@
     var now = performance.now(); if (now - last < 30) return; last = now;
     var r = stage.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top };
     if (pts.length < 4000) { pts.push(p); dot(p); }
-    hint.style.opacity = 0;
+    if (hint) hint.style.opacity = 0;
   });
   var texts = {
-    1: 'Move over the timeline. Your cursor is the viewer’s eye.',
-    2: 'The heatmap shows where your gaze lingered.',
-    3: 'The last avatar wears the gaze and looks back. The viewer sees their own gaze.'
+    1: 'Look at these bodies however you want.',
+    2: 'This is where you looked.',
+    3: 'Now the bodies wear your gaze.'
   };
   function setStep(k) {
     stage.classList.remove('s1', 's2', 's3'); stage.classList.add('s' + k);
-    $$('.steps button[data-k]').forEach(function (b) { b.classList.toggle('on', b.dataset.k == k); });
+    $$('.steps button[data-k]').forEach(function (b) { b.classList.toggle('on', b.dataset.k == k); b.classList.toggle('next', +b.dataset.k === k + 1); });
+    $('#reset').classList.toggle('next', k === 3);
     $('#walk').textContent = texts[k];
   }
   $$('.steps button[data-k]').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.dataset.k); }); });
-  $('#reset').addEventListener('click', function () { pts = []; redraw(); hint.style.opacity = 1; setStep(1); });
+  $('#reset').addEventListener('click', function () { pts = []; redraw(); if (hint) hint.style.opacity = 1; setStep(1); });
   addEventListener('resize', size); size(); setStep(1);
 })();
