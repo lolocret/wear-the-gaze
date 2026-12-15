@@ -141,3 +141,63 @@ footer .big{background:var(--grad);-webkit-background-clip:text;background-clip:
 
 .one.def{margin-top:30px;font-size:clamp(17px,1.8vw,21px)}
 .dark .one.def b{color:var(--c3)}
+
+/* jury update: one-liner label, gaze definition & limits */
+.tag.lab{margin:56px 0 12px}
+.one.liner{margin-top:0;color:var(--w);font-size:clamp(22px,2.6vw,32px);font-weight:600;max-width:24em}
+#gaze .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:10px}
+#gaze h3{font-size:clamp(28px,3.6vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin-bottom:22px}
+#gaze ul{list-style:none;border-top:1px solid var(--line)}
+#gaze li{padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.6vw,20px);line-height:1.4}
+#gaze li b{font-weight:700}
+@media (max-width:820px){#gaze .two{grid-template-columns:1fr;gap:36px}}
+
+/* print / PDF export */
+@media print{
+  @page{size:A4;margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
+  .nav,.ctrl,.hint,.steps,.walk,.say,#heat{display:none!important}
+  section,.dark,footer{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important}
+  section{break-before:page;page-break-before:always}
+  .hero{break-before:auto;page-break-before:auto;display:block;padding-top:30mm!important}
+  .wrap{max-width:none;padding:0}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .statement span{opacity:1!important}
+  .hero h1,.tag,.statement span,.statement span.on,.refs .rt b,.fact .num,a.num,footer .big,.nav a:last-child{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#000!important}
+  .tag{color:#555!important;margin-bottom:10px}
+  h1{font-size:80pt}
+  h2{font-size:44pt}
+  .statement{font-size:28pt;max-width:none}
+  .one,.one.liner,.one b,.dark .one b,.dark .one.angle b{color:#000!important;max-width:none}
+  .one{margin-top:14pt}
+  .why{font-size:17pt;max-width:none}
+  .why em{color:#000}
+  #gaze .two{grid-template-columns:1fr 1fr;gap:20pt}
+  #gaze li,.refs li,.tile,.fact,.stage,.grid .tile{break-inside:avoid;page-break-inside:avoid}
+  .refs{margin-top:10pt}
+  .refs li{grid-template-columns:120px 1fr;gap:18pt;padding:14pt 0}
+  .refs img,.refs .noimg{width:120px}
+  .refs .noimg{border-color:#000;color:#000}
+  .refs b{font-size:18pt}
+  .refs small{color:#555}
+  .refs p,.refs i,.refs .rt p i{color:#000!important;font-size:10.5pt}
+  .refs .lk .lnk,.lnk{color:#000!important;white-space:normal}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:10pt;overflow:visible;margin:14pt 0 0;padding:0}
+  .grid{grid-template-columns:repeat(3,1fr);gap:10pt;margin-top:14pt}
+  .tile,.grid .tile{display:block;aspect-ratio:auto;background:#fff!important;color:#000!important;overflow:visible}
+  .tile::after{display:none}
+  .tile img{position:static;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;opacity:1!important;transform:none!important}
+  .tile img.contain{padding:0;object-fit:contain;background:#eee}
+  .tile .tx{padding:6pt 0}
+  .tile small{color:#555!important;opacity:1}
+  .tile h3,.grid .tile h3{font-size:13pt}
+  .tile p{max-height:none!important;opacity:1!important;overflow:visible;font-size:9.5pt;margin-top:4pt}
+  .fact{border-top-color:#000}
+  .fact .num{font-size:60pt}
+  #jury .stage{background:#fff;overflow:visible}
+  #jury .stage__row{grid-template-columns:repeat(4,1fr);gap:6pt}
+  #jury .stage__row img{display:block!important;filter:none!important;opacity:1!important;transform:none!important}
+  #jury .stage::after{content:"Interactive on the website: the cursor is the eye (Look, Heatmap, Wear the Gaze).";display:block;margin-top:8pt;font-size:10pt;color:#555}
+  footer{border-top:1px solid #000;padding-top:10pt!important;color:#444!important;font-size:8pt;break-before:auto}
+}
