@@ -164,6 +164,22 @@ footer p:first-child{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight
   .statement span{opacity:1}
 }
 
+/* references: more pastel */
+#references{background:var(--lilac2)}
+.refs li:nth-child(6n+1){background:var(--pink)}
+.refs li:nth-child(6n+2){background:var(--blue)}
+.refs li:nth-child(6n+3){background:var(--mint)}
+.refs li:nth-child(6n+4){background:var(--butter)}
+.refs li:nth-child(6n+5){background:var(--peach)}
+.refs li:nth-child(6n+6){background:var(--lilac)}
+.refs img,.refs .noimg{border:6px solid #fff;box-shadow:0 10px 24px rgba(42,23,64,.14)}
+.refs li:nth-child(odd) img,.refs li:nth-child(odd) .noimg{transform:rotate(-2deg)}
+.refs li:nth-child(even) img,.refs li:nth-child(even) .noimg{transform:rotate(2deg)}
+.refs small{display:inline-block;background:rgba(255,255,255,.75);color:var(--ink);padding:5px 14px;border-radius:99px;margin:10px 0 16px}
+.refs p i{background:#fff}
+.refs .lk .lnk{display:inline-block;background:#fff;text-decoration:none;padding:7px 18px;border-radius:99px;box-shadow:0 5px 12px rgba(42,23,64,.1)}
+.refs .lk .lnk:hover{background:var(--ink);color:#fff;opacity:1}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
@@ -176,6 +192,8 @@ footer p:first-child{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight
   .refs li{background:none!important;padding:14pt 0!important;border-radius:0!important;border-bottom:1px solid #ccc}
   .refs img,.refs .noimg{border-radius:0}
   .refs i{background:none;padding:0}
+  .refs img,.refs .noimg{transform:none!important;border:0;box-shadow:none}
+  .refs small,.refs .lk .lnk{background:none!important;padding:0!important;box-shadow:none}
   .stage{border-radius:0}
   .fact{padding:0;border-radius:0;background:none}
   .tile{border-radius:0}
