@@ -45,6 +45,15 @@ function init() {
   let px = 0, py = 0;
   addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
 
+  function bladeGeo(L, w, c) {
+    const sh = new THREE.Shape();
+    sh.moveTo(0, -w);
+    sh.quadraticCurveTo(L * 0.45, -w * 0.55 + c * 0.2, L, c);
+    sh.quadraticCurveTo(L * 0.5, w * 1.0 + c * 0.9, 0, w);
+    sh.closePath();
+    return new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false, curveSegments: 20 });
+  }
+  const darkBlade = new THREE.MeshPhysicalMaterial({ color: 0x0b0a0e, roughness: 0.2, clearcoat: 1, side: THREE.DoubleSide });
   const av = new THREE.Group();
   const add = (geo, mat, pos, scl, rot, parent) => {
     const m = new THREE.Mesh(geo, mat);
@@ -75,14 +84,15 @@ function init() {
     halo.renderOrder = 2;
     add(S(0.3), dark, [s * 0.04, 0, 0.05], [1.0, 0.4, 0.3], [0, 0, s * 0.35], eye);
     add(new THREE.CapsuleGeometry(0.01, 0.22, 4, 8), white, [-s * 0.01, -0.03, 0.11], null, [0, 0, Math.PI / 2 + s * 0.35], eye);
-    // [angle deg from the outward direction, length, half-width]
-    const blades = [[-30, 0.34, 0.04], [-12, 0.46, 0.055], [4, 0.58, 0.075], [20, 0.62, 0.105], [36, 0.5, 0.075], [52, 0.36, 0.04]];
-    blades.forEach(([deg, len, w]) => {
-      const th = (deg * Math.PI) / 180, base = 0.42 * s > 0 ? 0 : 0, slant = 0.35;
-      const ox = s * 0.24, oy = 0.06;
-      const ang = th + slant * 0.5;
-      const dx = s * Math.cos(ang), dy = Math.sin(ang);
-      add(new THREE.ConeGeometry(w, len, 24), dark, [ox + dx * len * 0.5, oy + dy * len * 0.5, 0.1], [1, 1, 0.12], [0, 0, s * (ang - Math.PI / 2)], eye);
+    // curved, glossy blade lashes: [angle deg from outward, length, half-width, curl]
+    const blades = [[-28, 0.38, 0.045, 0.04], [-10, 0.5, 0.06, 0.05], [6, 0.62, 0.08, 0.07], [22, 0.68, 0.11, 0.09], [38, 0.54, 0.08, 0.08], [54, 0.4, 0.05, 0.06]];
+    blades.forEach(([deg, len, w, curl]) => {
+      const ang = (deg * Math.PI) / 180 + 0.17;
+      const m = new THREE.Mesh(bladeGeo(len, w, curl), darkBlade);
+      m.position.set(s * 0.24, 0.06, 0.1);
+      m.rotation.z = s > 0 ? ang : Math.PI - ang;
+      m.scale.y = s;
+      eye.add(m);
     });
     add(S(0.17), blush, [s * 0.56, -0.2, 0.74], [1, 0.6, 0.3], [0, s * 0.55, 0]);
   }
