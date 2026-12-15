@@ -71,15 +71,15 @@ function init() {
   for (const s of [-1, 1]) {
     // closed eye, like the reference: long slanted smudge + wide blade lashes grouped on the outer side
     const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); eye.rotation.y = s * 0.38; av.add(eye);
-    const halo = add(new THREE.PlaneGeometry(0.95, 0.5), smudgeMat, [s * 0.02, 0, 0.09], null, [0, 0, s * 0.42], eye);
+    const halo = add(new THREE.PlaneGeometry(0.8, 0.44), smudgeMat, [s * 0.04, 0, 0.09], null, [0, 0, s * 0.35], eye);
     halo.renderOrder = 2;
-    add(S(0.3), dark, [0, 0, 0.05], [1.45, 0.42, 0.3], [0, 0, s * 0.42], eye);
-    add(new THREE.CapsuleGeometry(0.01, 0.22, 4, 8), white, [-s * 0.03, -0.035, 0.11], null, [0, 0, Math.PI / 2 + s * 0.42], eye);
+    add(S(0.3), dark, [s * 0.04, 0, 0.05], [1.0, 0.4, 0.3], [0, 0, s * 0.35], eye);
+    add(new THREE.CapsuleGeometry(0.01, 0.22, 4, 8), white, [-s * 0.01, -0.03, 0.11], null, [0, 0, Math.PI / 2 + s * 0.35], eye);
     // [angle deg from the outward direction, length, half-width]
     const blades = [[-30, 0.34, 0.04], [-12, 0.46, 0.055], [4, 0.58, 0.075], [20, 0.62, 0.105], [36, 0.5, 0.075], [52, 0.36, 0.04]];
     blades.forEach(([deg, len, w]) => {
-      const th = (deg * Math.PI) / 180, base = 0.42 * s > 0 ? 0 : 0, slant = 0.42;
-      const ox = s * 0.2, oy = s * 0 + 0.07;
+      const th = (deg * Math.PI) / 180, base = 0.42 * s > 0 ? 0 : 0, slant = 0.35;
+      const ox = s * 0.24, oy = 0.06;
       const ang = th + slant * 0.5;
       const dx = s * Math.cos(ang), dy = Math.sin(ang);
       add(new THREE.ConeGeometry(w, len, 24), dark, [ox + dx * len * 0.5, oy + dy * len * 0.5, 0.1], [1, 1, 0.12], [0, 0, s * (ang - Math.PI / 2)], eye);
