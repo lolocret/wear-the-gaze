@@ -71,10 +71,14 @@ function init() {
     add(S(0.075), dark, [0, 0, 0.05], [0.9, 1.25, 0.3], null, look);
     add(S(0.055), white, [-0.065, 0.09, 0.07], [1, 1, 0.5], null, look);
     add(S(0.026), white, [0.07, -0.08, 0.07], [1, 1, 0.5], null, look);
-    add(new THREE.TorusGeometry(0.25, 0.013, 8, 40, Math.PI), dark, [0, 0.02, 0.1], [0.95, 1.3, 0.6], [0, 0, 0.05], eye);
-    for (let i = 0; i < 4; i++) {
-      add(new THREE.ConeGeometry(0.012, 0.15 - i * 0.015, 6), dark, [s * (0.2 + i * 0.03), 0.17 - i * 0.07, 0.1], null, [0, 0, -s * (0.7 + i * 0.3)], eye);
-    }
+    add(new THREE.TorusGeometry(0.25, 0.03, 8, 40, Math.PI), dark, [0, 0.02, 0.1], [0.95, 1.3, 0.6], [0, 0, 0.05], eye);
+    // long black spiky lashes fanning out from the outer corner and the top (like the reference)
+    const spikes = [[-8, 0.5], [8, 0.46], [24, 0.42], [40, 0.38], [56, 0.34], [72, 0.3], [88, 0.26], [104, 0.2]];
+    spikes.forEach(([deg, len]) => {
+      const th = (deg * Math.PI) / 180, ox = s * 0.2, oy = 0.08;
+      const dx = s * Math.cos(th), dy = Math.sin(th);
+      add(new THREE.ConeGeometry(0.03, len, 8), dark, [ox + dx * len * 0.5, oy + dy * len * 0.5, 0.1], null, [0, 0, s * (th - Math.PI / 2)], eye);
+    });
     add(S(0.17), blush, [s * 0.56, -0.2, 0.74], [1, 0.6, 0.3], [0, s * 0.55, 0]);
   }
   add(S(0.1), skin, [0, -0.14, 0.95], [1, 0.8, 0.8]);
