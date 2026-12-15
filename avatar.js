@@ -62,22 +62,16 @@ function init() {
   }
   // face
   for (const s of [-1, 1]) {
-    // anime eyes: big glossy iris, two glints, thick upper lash. The iris follows the pointer.
-    const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); eye.rotation.z = -s * 0.08; av.add(eye);
-    add(S(0.25), white, [0, 0, 0], [0.95, 1.3, 0.5], null, eye);
-    const look = new THREE.Group(); look.position.z = 0.09; eye.add(look); irises.push(look);
-    add(S(0.18), iris, [0, 0, 0], [1, 1.3, 0.4], null, look);
-    add(S(0.115), iris2, [0, -0.05, 0.03], [1, 1.2, 0.3], null, look);
-    add(S(0.075), dark, [0, 0, 0.05], [0.9, 1.25, 0.3], null, look);
-    add(S(0.055), white, [-0.065, 0.09, 0.07], [1, 1, 0.5], null, look);
-    add(S(0.026), white, [0.07, -0.08, 0.07], [1, 1, 0.5], null, look);
-    add(new THREE.TorusGeometry(0.25, 0.03, 8, 40, Math.PI), dark, [0, 0.02, 0.1], [0.95, 1.3, 0.6], [0, 0, 0.05], eye);
-    // long black spiky lashes fanning out from the outer corner and the top (like the reference)
-    const spikes = [[-8, 0.5], [8, 0.46], [24, 0.42], [40, 0.38], [56, 0.34], [72, 0.3], [88, 0.26], [104, 0.2]];
-    spikes.forEach(([deg, len]) => {
-      const th = (deg * Math.PI) / 180, ox = s * 0.2, oy = 0.08;
+    // closed eye, like the reference: a black smudge with long blade-like lashes fanning out
+    const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); av.add(eye);
+    add(S(0.23), dark, [0, 0, 0.02], [1.2, 0.5, 0.35], [0, 0, s * 0.3], eye);
+    add(new THREE.CapsuleGeometry(0.012, 0.16, 4, 8), white, [-s * 0.03, 0.02, 0.085], null, [0, 0, Math.PI / 2 + s * 0.3], eye);
+    const blades = [[-35, 0.28], [-15, 0.4], [5, 0.52], [25, 0.5], [45, 0.4], [65, 0.3]];
+    blades.forEach(([deg, len]) => {
+      const th = (deg * Math.PI) / 180, ox = s * 0.17, oy = 0.04;
       const dx = s * Math.cos(th), dy = Math.sin(th);
-      add(new THREE.ConeGeometry(0.03, len, 8), dark, [ox + dx * len * 0.5, oy + dy * len * 0.5, 0.1], null, [0, 0, s * (th - Math.PI / 2)], eye);
+      const m = add(new THREE.ConeGeometry(0.04, len, 4), dark, [ox + dx * len * 0.5, oy + dy * len * 0.5, 0.09], [1, 1, 0.3], [0, 0, s * (th - Math.PI / 2)], eye);
+      m.rotateY(Math.PI / 4);
     });
     add(S(0.17), blush, [s * 0.56, -0.2, 0.74], [1, 0.6, 0.3], [0, s * 0.55, 0]);
   }
