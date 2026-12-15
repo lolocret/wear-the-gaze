@@ -94,12 +94,12 @@ function init() {
     const t = (performance.now() - t0) / 1000;
     const wh = FOV_H, ww = FOV_H * camera.aspect;
     const p = ease(Math.min(1, Math.max(0, scrollY / (innerHeight * 0.85))));
-    const baseS = Math.min(1.2, ww * 0.4), endS = baseS * 0.3;
+    const baseS = Math.min(0.95, ww * 0.34), endS = baseS * 0.3;
     const s = baseS + (endS - baseS) * p;
-    const x0 = ww * 0.2, y0 = -wh * 0.04, x1 = ww / 2 - 0.5, y1 = -wh / 2 + 0.55;
+    const x0 = ww * 0.24, y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
     av.scale.setScalar(s);
     av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
-    av.rotation.y = scrollY * 0.004 + (reduce ? 0 : t * 0.5 * (1 - p));
+    av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     av.rotation.x = 0.06;
     cv.style.zIndex = p > 0.35 ? 6 : 0;
     renderer.render(scene, camera);
