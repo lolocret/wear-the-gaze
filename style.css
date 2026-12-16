@@ -336,6 +336,9 @@ footer{background:var(--ink)}
 .peek:hover .tip,.peek:focus .tip{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media print{.peek .tip{display:none}}
 
+/* card labels stay above the pink avatar */
+#avatars .grid .tile .tx{position:relative;z-index:7}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
