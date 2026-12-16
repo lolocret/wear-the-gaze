@@ -89,6 +89,7 @@ body.eyes-open .deck{filter:none}
 body.deckpage .avatar3d{transition:opacity 1.2s}
 body.deckpage:not(.eyes-open) .avatar3d{z-index:120!important}
 .rightnow{margin-top:clamp(14px,2.4vh,26px);max-width:44em;font-size:clamp(13px,1.2vw,17px);line-height:1.4;font-weight:500;color:var(--ink2)}
+.s-turn .rnimg{position:absolute;right:6vw;top:9vh;height:38vh;width:auto;border-radius:26px;box-shadow:0 20px 60px rgba(40,50,90,.25)}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
 .refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}
