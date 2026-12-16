@@ -2,7 +2,7 @@
 html,body.deckpage{height:100%;overflow:hidden;scroll-behavior:auto}
 body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight:600}
 .deck{position:fixed;inset:0}
-.slide{position:fixed;inset:0;display:flex;align-items:center;padding:clamp(48px,7vh,80px) clamp(36px,7vw,130px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s,visibility .55s;z-index:2;overflow:hidden}
+.slide{position:fixed;inset:0;display:flex;align-items:center;padding:clamp(48px,7vh,80px) clamp(36px,7vw,130px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,visibility .12s;z-index:2;overflow:hidden}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
 .slide .in{width:100%;max-width:1300px;margin:0 auto}
 .slide .tag{margin-bottom:clamp(14px,2.4vh,26px);background:none;padding:0;font-size:clamp(14px,1.2vw,17px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
