@@ -191,4 +191,12 @@
   $$('.steps button[data-k]').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.dataset.k); }); });
   $('#reset').addEventListener('click', function () { pts = []; redraw(); if (hint) hint.style.opacity = 1; setStep(1); });
   addEventListener('resize', size); size(); setStep(1);
+
+  /* lightbox: images opened from text links */
+  var lb = $('#lb'), lbi = lb && lb.querySelector('img');
+  function lbClose() { lb.hidden = true; lb.classList.remove('on'); }
+  $$('.lbtn').forEach(function (b) {
+    b.addEventListener('click', function () { lbi.src = b.dataset.lb; lbi.alt = b.dataset.alt || ''; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); });
+  });
+  if (lb) { lb.addEventListener('click', lbClose); addEventListener('keydown', function (e) { if (e.key === 'Escape') lbClose(); }); }
 })();

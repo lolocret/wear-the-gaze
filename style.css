@@ -345,6 +345,14 @@ footer{background:var(--ink)}
 
 .tile img.fill{object-fit:cover;object-position:50% 28%;padding:0}
 
+.lbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:zoom-in;text-decoration:underline dotted;text-underline-offset:4px}
+.lightbox{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(23,20,28,.8);opacity:0;transition:opacity .25s;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox.on{opacity:1}
+.lightbox img{max-width:90vw;max-height:86vh;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lightbox .lbx{position:absolute;top:22px;right:26px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+@media print{.lightbox{display:none!important}.lbtn{text-decoration:none}}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
