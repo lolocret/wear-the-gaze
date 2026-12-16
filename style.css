@@ -339,6 +339,8 @@ footer{background:var(--ink)}
 /* card labels stay above the pink avatar */
 #avatars .grid .tile .tx{position:relative;z-index:7}
 
+.tile img.fill{object-fit:cover;object-position:50% 28%;padding:0}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
