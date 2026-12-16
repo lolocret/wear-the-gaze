@@ -460,3 +460,28 @@ footer .credits summary:hover{opacity:1}
 .bgrid .src .lnk{white-space:normal}
 @media (max-width:820px){.solo{flex-direction:column;align-items:flex-start}.bgrid{grid-template-columns:1fr}}
 @media print{#nextsteps,#bianca,#closing{break-before:page}}
+
+/* added from the research notes */
+#why .tag.sub{margin-top:48px}
+.subh{font-size:clamp(26px,3.4vw,42px);line-height:1.1;margin-top:70px}
+.cards{display:grid;gap:14px;margin-top:26px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.two-c{grid-template-columns:1fr 1fr}
+.cards>div{background:#fff;border-radius:var(--r);padding:26px}
+.cards b{display:block;font-size:clamp(19px,2vw,24px);margin-bottom:10px;line-height:1.2}
+.cards p{font-size:clamp(16px,1.4vw,18px);line-height:1.45}
+
+/* touch and small screens */
+@media (hover:none){body:not(.deckpage) .tile p{max-height:170px;opacity:1}}
+@media (max-width:820px){
+  .cards.three,.cards.two-c{grid-template-columns:1fr}
+  .stage__row img:first-child{display:block}
+  .stage__row img:nth-child(3){display:none}
+}
+@media (max-width:600px){
+  body{font-size:18px}
+  .wrap{padding:0 20px}
+  section{padding:72px 0;margin:8px}
+  body:not(.deckpage) .grid{grid-template-columns:1fr}
+  .nsteps li{padding:18px;gap:14px}
+}

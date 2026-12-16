@@ -61,9 +61,9 @@
     var now = Date.now(); if (now - wlock < 800 || Math.abs(e.deltaY) < 8) return;
     wlock = now; if (e.deltaY > 0) next(); else prev();
   }, { passive: false });
-  var tx = null;
-  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', function (e) { if (tx == null || e.target.closest('.stage')) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); } tx = null; });
+  var tx = null, ty = 0;
+  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', function (e) { if (tx == null || e.target.closest('.stage')) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(e.changedTouches[0].clientY - ty)) { dx < 0 ? next() : prev(); } tx = null; });
   addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, true); });
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
 
@@ -104,6 +104,11 @@
   }
   function redraw() { ctx.clearRect(0, 0, cv.width, cv.height); pts.forEach(dot); }
   var last = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var r = stage.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top };
+    if (pts.length < 4000) { pts.push(p); dot(p); }
+  });
   stage.addEventListener('pointermove', function (e) {
     var now = performance.now(); if (now - last < 30) return; last = now;
     var r = stage.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -230,7 +235,7 @@
     $$('.steps button[data-k]').forEach(function (b) { b.classList.toggle('on', b.dataset.k == k); b.classList.toggle('next', +b.dataset.k === k + 1); });
     $('#reset').classList.toggle('next', k === 3);
     $('#walk').textContent = texts[k];
-    if (k === 3) { if (pts.length < 3) $('#walk').textContent = 'Move your cursor over the bodies first, then come back.'; runWarp(); } else { cancelAnimationFrame(anim); }
+    if (k === 3) { if (pts.length < 3) $('#walk').textContent = (matchMedia('(hover: none)').matches ? 'Tap or swipe across the bodies first, then come back.' : 'Move your cursor over the bodies first, then come back.'); runWarp(); } else { cancelAnimationFrame(anim); }
   }
   $$('.steps button[data-k]').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.dataset.k); }); });
   $('#reset').addEventListener('click', function () { pts = []; redraw(); if (hint) hint.style.opacity = 1; setStep(1); });
