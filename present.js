@@ -39,6 +39,13 @@
     if (String(getSelection())) return;
     if (e.clientX < innerWidth * 0.25) prev(); else next();
   });
+  var wlock = 0;
+  addEventListener('wheel', function (e) {
+    var lb = $('#lb'); if (lb && !lb.hidden) return;
+    e.preventDefault();
+    var now = Date.now(); if (now - wlock < 800 || Math.abs(e.deltaY) < 8) return;
+    wlock = now; if (e.deltaY > 0) next(); else prev();
+  }, { passive: false });
   var tx = null;
   addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', function (e) { if (tx == null || e.target.closest('.stage')) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); } tx = null; });
