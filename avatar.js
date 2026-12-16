@@ -158,7 +158,9 @@ function init() {
     if (!running) return;
     const t = (performance.now() - t0) / 1000;
     const wh = FOV_H, ww = FOV_H * camera.aspect;
-    const p = ease(Math.min(1, Math.max(0, scrollY / (innerHeight * 0.85))));
+    const SY = window.__deckY != null ? window.__deckY : scrollY;
+    if (window.__deckSx != null) sxT = window.__deckSx;
+    const p = ease(Math.min(1, Math.max(0, SY / (innerHeight * 0.85))));
     const baseS = Math.min(0.95, ww * 0.34), endS = baseS * 0.3;
     const s = baseS + (endS - baseS) * p;
     const x0 = ww * 0.24, y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
@@ -172,11 +174,11 @@ function init() {
     bodyG.position.y = (1 - sxe) * 0.9;
     horns.forEach((h, i) => { h.scale.y = 1 + 1.1 * sxe; h.position.y = 1.02 + 0.36 * sxe; });
     openC += (openT - openC) * 0.14;
-    const spin = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
+    const spin = SY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
     av.rotation.y = spin + (front - spin) * openC;
     av.rotation.x = 0.06;
-    cv.style.zIndex = scrollY > 12 ? 6 : 0;
+    cv.style.zIndex = window.__deckY != null ? 0 : (scrollY > 12 ? 6 : 0);
     eyes.forEach(E => {
       const o = openC < 0.02 ? 0 : openC;
       E.openG.visible = o > 0;
