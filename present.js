@@ -12,7 +12,7 @@
   function go(i, fromHash) {
     i = Math.max(0, Math.min(N - 1, i));
     if (i === cur && !fromHash) return;
-    if (!fromHash && blinkOn && document.body.classList.contains('eyes-open')) {
+    if (!fromHash && blinkOn && document.body.classList.contains('eyes-open') && Math.random() < 0.4) {
       cur = i; document.body.classList.add('blink');
       clearTimeout(go.t); go.t = setTimeout(function () { show(i, false); }, 140);
       clearTimeout(go.u); go.u = setTimeout(function () { document.body.classList.remove('blink'); }, 300);
