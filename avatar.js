@@ -161,6 +161,7 @@ function init() {
     addEventListener('pointerdown', e => {
       if (e.target.closest && e.target.closest('a,button,.stage,.steps,.lightbox')) return;
       if (!hitAv(e)) return;
+      e.preventDefault(); getSelection().removeAllRanges();
       grab = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, moved: false };
       window.__dragging = true;
     });
