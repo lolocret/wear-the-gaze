@@ -72,7 +72,7 @@
     var c = document.createElement('canvas'); c.className = 'warp'; stage.insertBefore(c, cv);
     return { img: img, kind: kind, cv: c, ctx: c.getContext('2d'), base: null, mask: null, spots: [] };
   }
-  warpers.push(makeWarper(imgs[0], 'lara'), makeWarper(imgs[imgs.length - 1], 'quiet'));
+  warpers.push(makeWarper(imgs[0], 'lara'));
   function hsv(r, g, b) {
     var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
     if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
@@ -166,7 +166,6 @@
     warpers.forEach(function (w) { w.spots = pts.length >= 3 ? gazeSpots(w) : []; w.active = w.spots.length >= 3; if (w.active) { prepWarp(w); any = true; } w.cv.style.opacity = w.active ? '' : 0; });
     stage.classList.toggle('nowarp', !any);
     stage.classList.toggle('warp-lara', warpers[0].active);
-    stage.classList.toggle('warp-quiet', warpers[1].active);
     if (!any) return;
     var t0 = performance.now(), dur = reduce ? 0 : 2600;
     (function frame(now) {
