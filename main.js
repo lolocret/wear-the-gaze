@@ -192,16 +192,14 @@
   $('#reset').addEventListener('click', function () { pts = []; redraw(); if (hint) hint.style.opacity = 1; setStep(1); });
   addEventListener('resize', size); size(); setStep(1);
 
-  /* Comme des Garcons: runway strip + lightbox gallery */
-  var cimgs = $$('.cdg-strip img'), lb = $('#lb'), lbi = lb && lb.querySelector('img'), gi = 0;
-  function lbShow(i) { gi = (i + cimgs.length) % cimgs.length; lbi.src = cimgs[gi].getAttribute('src'); lbi.alt = cimgs[gi].alt; }
-  function lbOpen(i) { lbShow(i); lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); }
+  /* Comme des Garcons: click the image to enlarge */
+  var th = $('.cdg-thumb'), lb = $('#lb'), lbi = lb && lb.querySelector('img');
+  function lbOpen() { lbi.src = th.getAttribute('src'); lbi.alt = th.alt; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); }
   function lbClose() { lb.hidden = true; lb.classList.remove('on'); }
-  if (lb && cimgs.length) {
-    $$('.cdg-strip button').forEach(function (b) { b.addEventListener('click', function () { lbOpen(+b.dataset.i); }); });
-    var th = $('.cdg-thumb'); if (th) th.addEventListener('click', function () { lbOpen(+th.dataset.i); });
-    $$('.lbtn').forEach(function (b) { b.addEventListener('click', function () { lbOpen(0); }); });
-    lb.addEventListener('click', function (e) { if (e.target.closest('.lbp')) lbShow(gi - 1); else if (e.target.closest('.lbn')) lbShow(gi + 1); else lbClose(); });
-    addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(gi - 1); else if (e.key === 'ArrowRight') lbShow(gi + 1); });
+  if (lb && th) {
+    th.addEventListener('click', lbOpen);
+    $$('.lbtn').forEach(function (b) { b.addEventListener('click', lbOpen); });
+    lb.addEventListener('click', lbClose);
+    addEventListener('keydown', function (e) { if (!lb.hidden && e.key === 'Escape') lbClose(); });
   }
 })();
