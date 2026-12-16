@@ -192,11 +192,18 @@
   $('#reset').addEventListener('click', function () { pts = []; redraw(); if (hint) hint.style.opacity = 1; setStep(1); });
   addEventListener('resize', size); size(); setStep(1);
 
-  /* lightbox: images opened from text links */
-  var lb = $('#lb'), lbi = lb && lb.querySelector('img');
+  /* Comme des Garcons: auto-scrolling images + lightbox gallery */
+  var car = $('.cdg-car'), cimgs = car ? $$('.cdg-car img') : [], ci = 0, lb = $('#lb'), lbi = lb && lb.querySelector('img'), gi = 0;
+  function showCar(i) { cimgs.forEach(function (m, k) { m.classList.toggle('on', k === i); }); ci = i; }
+  if (cimgs.length) { showCar(0); if (!reduce) setInterval(function () { showCar((ci + 1) % cimgs.length); }, 2600); }
+  function lbShow(i) { gi = (i + cimgs.length) % cimgs.length; lbi.src = cimgs[gi].getAttribute('src'); lbi.alt = cimgs[gi].alt; }
+  function lbOpen(i) { lbShow(i); lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); }
   function lbClose() { lb.hidden = true; lb.classList.remove('on'); }
-  $$('.lbtn').forEach(function (b) {
-    b.addEventListener('click', function () { lbi.src = b.dataset.lb; lbi.alt = b.dataset.alt || ''; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); });
-  });
-  if (lb) { lb.addEventListener('click', lbClose); addEventListener('keydown', function (e) { if (e.key === 'Escape') lbClose(); }); }
+  if (lb && cimgs.length) {
+    car.addEventListener('click', function () { lbOpen(ci); });
+    car.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(ci); } });
+    $$('.lbtn').forEach(function (b) { b.addEventListener('click', function () { lbOpen(0); }); });
+    lb.addEventListener('click', function (e) { if (e.target.closest('.lbp')) lbShow(gi - 1); else if (e.target.closest('.lbn')) lbShow(gi + 1); else lbClose(); });
+    addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(gi - 1); else if (e.key === 'ArrowRight') lbShow(gi + 1); });
+  }
 })();
