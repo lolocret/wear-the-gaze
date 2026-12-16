@@ -15,6 +15,7 @@
     bar.style.width = ((i + 1) / N * 100) + '%';
     hud.textContent = (i + 1) + ' / ' + N;
     window.__deckN = i;
+    window.__deckBig = slides[i].classList.contains('s-end') ? 1 : 0;
     deckTarget = i === 0 ? 0 : 1000 + i * 260;
     window.__deckSx = slides[i].classList.contains('s-av') || slides[i].classList.contains('s-cy') ? 1 : 0;
     if (!fromHash) history.replaceState(null, '', '#' + (i + 1));

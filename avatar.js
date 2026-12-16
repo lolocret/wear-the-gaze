@@ -145,7 +145,7 @@ function init() {
   if (avSec && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => { sxT = es[0].isIntersecting ? 1 : 0; }, { threshold: 0.3 }).observe(avSec);
   }
-  let openT = 0, openC = 0, px = 0, py = 0;
+  let openT = 0, openC = 0, px = 0, py = 0, bigC = 0;
   document.querySelectorAll('.viewer').forEach(el => {
     let latched = false;
     ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => { openT = 1; }));
@@ -197,14 +197,17 @@ function init() {
     sx += (sxT - sx) * 0.07;
     const sxe = sx < 0.01 ? 0 : sx;
     const s2 = s * (1 - 0.22 * sxe);
-    av.scale.setScalar(s2);
-    const lift = sxe * Math.max(0, 3.3 * s2 - 0.7);
+    bigC += ((window.__deckBig ? 1 : 0) - bigC) * 0.06;
+    const s3 = s2 + (baseS * 0.8 - s2) * bigC;
+    av.scale.setScalar(s3);
+    const lift = sxe * Math.max(0, 3.3 * s2 - 0.7) * (1 - bigC);
     if (DECK && window.__deckN !== slideN) { slideN = window.__deckN; off.x = 0; off.y = 0; }
     av.position.set(x0 + (x1 - x0) * p + off.x, y0 + (y1 - y0) * p + lift + off.y + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
+    av.position.x += (ww * 0.27 - av.position.x) * bigC; av.position.y += (-wh * 0.02 - av.position.y) * bigC;
     bodyG.visible = sxe > 0; bodyG.scale.setScalar(Math.max(0.001, sxe));
     bodyG.position.y = (1 - sxe) * 0.9;
     horns.forEach((h, i) => { h.scale.y = 1 + 1.1 * sxe; h.position.y = 1.02 + 0.36 * sxe; });
-    openC += (openT - openC) * 0.14;
+    openC += (Math.max(openT, bigC > 0.5 ? 1 : 0) - openC) * 0.14;
     const spin = DECK ? (reduce ? 0 : Math.sin(t * 0.7) * 0.45) : SY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
     av.rotation.y = spin + (front - spin) * openC;
