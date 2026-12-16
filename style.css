@@ -132,7 +132,7 @@ a.num:hover{opacity:.55}
 .stage.s2 canvas{opacity:1}
 .stage.s3 canvas{opacity:.25}
 .stage.s3 .stage__row img:not(:last-child){filter:grayscale(1) blur(12px);opacity:.25}
-.stage.s3 .stage__row img:last-child{transform:scale(1.06)}
+.stage.s3 .stage__row img:last-child{filter:grayscale(1) blur(12px);opacity:.25;transform:none}
 .say{position:absolute;left:0;right:0;bottom:0;padding:70px 32px 30px;color:#fff;background:linear-gradient(transparent,rgba(42,23,64,.95));font-family:var(--display);font-size:clamp(32px,6vw,80px);font-weight:600;line-height:.95;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s var(--ease);pointer-events:none}
 .stage.s3 .say{opacity:1;transform:none}
 .hint{position:absolute;left:16px;top:14px;background:#fff;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:800;transition:opacity .4s}
@@ -315,7 +315,6 @@ footer{background:var(--ink)}
 .stage canvas.warp{mix-blend-mode:normal;opacity:0;transition:opacity .6s}
 .stage.s3 canvas.warp{opacity:1}
 .stage.s3.warp-lara .stage__row img:first-child{opacity:0;filter:none;transform:none}
-.stage.s3.warp-quiet .stage__row img:last-child{opacity:0;transform:none}
 
 /* hover preview on a word */
 .one.angle{position:relative}
