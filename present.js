@@ -14,6 +14,7 @@
     document.body.style.setProperty('--bg', slides[i].dataset.bg);
     bar.style.width = ((i + 1) / N * 100) + '%';
     hud.textContent = (i + 1) + ' / ' + N;
+    window.__deckN = i;
     deckTarget = i === 0 ? 0 : 1000 + i * 260;
     window.__deckSx = slides[i].classList.contains('s-av') || slides[i].classList.contains('s-cy') ? 1 : 0;
     if (!fromHash) history.replaceState(null, '', '#' + (i + 1));
@@ -37,6 +38,7 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest('a,button,.stage,.peek,.viewer,.steps,.lightbox,.tile,.walk')) return;
     if (String(getSelection())) return;
+    if (window.__dragging) return;
     if (e.clientX < innerWidth * 0.25) prev(); else next();
   });
   var wlock = 0;

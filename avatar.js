@@ -152,6 +152,32 @@ function init() {
   });
   addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
+  /* deck mode: grab and move the avatar with the mouse */
+  const DECK = window.__deckY != null;
+  const off = { x: 0, y: 0 }; let slideN = -1, grab = null, tilt = 0, tiltT = 0;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const hitAv = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.intersectObject(av, true).length > 0; };
+  if (DECK) {
+    addEventListener('pointerdown', e => {
+      if (e.target.closest && e.target.closest('a,button,.stage,.steps,.lightbox')) return;
+      if (!hitAv(e)) return;
+      grab = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, moved: false };
+      window.__dragging = true;
+    });
+    addEventListener('pointermove', e => {
+      if (grab) {
+        const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) grab.moved = true;
+        off.x = grab.ox + dx * (FOV_H * camera.aspect) / innerWidth;
+        off.y = grab.oy - dy * FOV_H / innerHeight;
+        tiltT = Math.max(-0.5, Math.min(0.5, (e.movementX || 0) * 0.04));
+      } else { document.body.style.cursor = hitAv(e) ? 'grab' : ''; }
+    });
+    const up = () => { if (grab) { const m = grab.moved; grab = null; tiltT = 0; setTimeout(() => { window.__dragging = false; }, m ? 120 : 0); } };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    addEventListener('dblclick', e => { if (hitAv(e)) { off.x = 0; off.y = 0; } });
+  }
+
   let t0 = performance.now(), running = true;
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) loop(); });
   function loop() {
@@ -169,15 +195,18 @@ function init() {
     const s2 = s * (1 - 0.22 * sxe);
     av.scale.setScalar(s2);
     const lift = sxe * Math.max(0, 3.3 * s2 - 0.7);
-    av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + lift + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
+    if (DECK && window.__deckN !== slideN) { slideN = window.__deckN; off.x = 0; off.y = 0; }
+    av.position.set(x0 + (x1 - x0) * p + off.x, y0 + (y1 - y0) * p + lift + off.y + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
     bodyG.visible = sxe > 0; bodyG.scale.setScalar(Math.max(0.001, sxe));
     bodyG.position.y = (1 - sxe) * 0.9;
     horns.forEach((h, i) => { h.scale.y = 1 + 1.1 * sxe; h.position.y = 1.02 + 0.36 * sxe; });
     openC += (openT - openC) * 0.14;
-    const spin = SY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
+    const spin = DECK ? (reduce ? 0 : Math.sin(t * 0.7) * 0.45) : SY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
     av.rotation.y = spin + (front - spin) * openC;
+    tilt += (tiltT - tilt) * 0.15;
     av.rotation.x = 0.06;
+    av.rotation.z = tilt;
     cv.style.zIndex = window.__deckY != null ? 0 : (scrollY > 12 ? 6 : 0);
     eyes.forEach(E => {
       const o = openC < 0.02 ? 0 : openC;
