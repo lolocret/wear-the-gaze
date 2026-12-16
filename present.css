@@ -61,6 +61,10 @@ body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight
 .slide .peek .tip::before,.slide .peek .tip::after{display:block;content:"";position:absolute;border-radius:50%;background:inherit;box-shadow:none;left:auto;top:auto}
 .slide .peek .tip::before{right:110px;bottom:-46px;width:44px;height:44px}
 .slide .peek .tip::after{right:74px;bottom:-84px;width:26px;height:26px;box-shadow:-22px 38px 0 -6px #bed3ee}
+.lead{font-size:clamp(20px,2.4vw,36px);font-weight:600;margin:-6px 0 clamp(12px,2.4vh,24px);max-width:30em;color:var(--ink2)}
+.biglist.big{max-width:52em}
+.biglist.big li{font-size:clamp(18px,min(2.1vw,3.8vh),32px);font-weight:500}
+.biglist.big li b{font-weight:800}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
 .refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}
