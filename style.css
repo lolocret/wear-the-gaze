@@ -311,11 +311,11 @@ footer{background:var(--ink)}
 .say{font-size:clamp(24px,4vw,56px)!important;line-height:1.05!important}
 @media (prefers-reduced-motion:reduce){.steps button.next{animation:none}}
 
-/* step 3: warped avatar */
-.stage canvas#warp{mix-blend-mode:normal;opacity:0;transition:opacity .6s}
-.stage.s3 canvas#warp{opacity:1}
-.stage.s3 .stage__row img:last-child{opacity:0;transform:none}
-.stage.s3.nowarp .stage__row img:last-child{opacity:1}
+/* step 3: warped avatars */
+.stage canvas.warp{mix-blend-mode:normal;opacity:0;transition:opacity .6s}
+.stage.s3 canvas.warp{opacity:1}
+.stage.s3.warp-lara .stage__row img:first-child{opacity:0;filter:none;transform:none}
+.stage.s3.warp-quiet .stage__row img:last-child{opacity:0;transform:none}
 
 /* hover preview on a word */
 .one.angle{position:relative}
@@ -347,7 +347,7 @@ footer{background:var(--ink)}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
   .avatar3d{display:none!important}
-  .nav,.ctrl,.hint,.steps,.walk,.intro,.say,#heat,#warp{display:none!important}
+  .nav,.ctrl,.hint,.steps,.walk,.intro,.say,#heat,.warp{display:none!important}
   section,.dark,footer,#top{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;overflow:visible!important}
   .hero::before,.hero::after,.hero .wrap::before,.hero .wrap::after{display:none!important}
   .hero .meta span,.tag{background:none!important;padding:0!important}

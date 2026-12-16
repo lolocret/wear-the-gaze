@@ -66,53 +66,75 @@
     if (hint) hint.style.opacity = 0;
   });
 
-  /* step 3: the last avatar's clothes deform where the visitor looked */
-  var lastImg = $('.stage__row img:last-child'), warp = document.createElement('canvas'), wctx = warp.getContext('2d'), base = null, mask = null, anim = 0, spots = [];
-  warp.id = 'warp'; stage.insertBefore(warp, cv);
-  function gazeSpots() {
-    var sr = stage.getBoundingClientRect(), ir = lastImg.getBoundingClientRect(), cell = 36, bins = {}, out = [];
-    pts.forEach(function (p) {
+  /* step 3: the clothes of two avatars (Lara 1996, Quiet) deform where the visitor looked */
+  var imgs = $$('.stage__row img'), warpers = [], anim = 0;
+  function makeWarper(img, kind) {
+    var c = document.createElement('canvas'); c.className = 'warp'; stage.insertBefore(c, cv);
+    return { img: img, kind: kind, cv: c, ctx: c.getContext('2d'), base: null, mask: null, spots: [] };
+  }
+  warpers.push(makeWarper(imgs[0], 'lara'), makeWarper(imgs[imgs.length - 1], 'quiet'));
+  function hsv(r, g, b) {
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+    return [h, mx ? d / mx : 0, mx / 255];
+  }
+  function gazeSpots(w) {
+    var sr = stage.getBoundingClientRect(), ir = w.img.getBoundingClientRect(), cell = 36, bins = {}, out = [], sel = [];
+    var l = ir.left - sr.left, r = l + ir.width;
+    pts.forEach(function (p) { if (p.x >= l && p.x < r) sel.push({ x: p.x - l, y: p.y }); });
+    if (sel.length < 3) sel = pts.map(function (p) { return { x: (((p.x % ir.width) + ir.width) % ir.width), y: p.y }; });
+    sel.forEach(function (p) {
       var key = Math.floor(p.x / cell) + ':' + Math.floor(p.y / cell);
       (bins[key] = bins[key] || { n: 0, x: 0, y: 0 }); bins[key].n++; bins[key].x += p.x; bins[key].y += p.y;
     });
-    Object.keys(bins).forEach(function (k) { var b = bins[k]; out.push({ n: b.n, x: b.x / b.n, y: b.y / b.n }); });
+    Object.keys(bins).forEach(function (k) { var q = bins[k]; out.push({ n: q.n, x: q.x / q.n, y: q.y / q.n }); });
     out.sort(function (a, b) { return b.n - a.n; });
     out = out.slice(0, 9);
     var max = out.length ? out[0].n : 1;
-    return out.map(function (o) {
-      return { x: (((o.x % ir.width) + ir.width) % ir.width) / ir.width, y: Math.min(1, Math.max(0, o.y / sr.height)), w: o.n / max };
-    });
+    return out.map(function (o) { return { x: Math.min(1, Math.max(0, o.x / ir.width)), y: Math.min(1, Math.max(0, o.y / sr.height)), w: o.n / max }; });
   }
-  function prepWarp() {
-    var ir = lastImg.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  function prepWarp(w) {
+    var img = w.img, ir = img.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     var s = Math.min(1, 440 / ir.height), W = Math.max(2, Math.round(ir.width * s)), H = Math.max(2, Math.round(ir.height * s));
-    warp.width = W; warp.height = H;
-    warp.style.cssText = 'inset:auto;left:' + (ir.left - sr.left) + 'px;top:' + (ir.top - sr.top) + 'px;width:' + ir.width + 'px;height:' + ir.height + 'px';
+    w.cv.width = W; w.cv.height = H;
+    w.cv.style.cssText = 'inset:auto;left:' + (ir.left - sr.left) + 'px;top:' + (ir.top - sr.top) + 'px;width:' + ir.width + 'px;height:' + ir.height + 'px';
+    var iw = img.naturalWidth || W, ih = img.naturalHeight || H, dx, dy, dw, dh;
     var b = document.createElement('canvas'); b.width = W; b.height = H; var bc = b.getContext('2d');
-    var g = bc.createLinearGradient(0, 0, W * .35, H); g.addColorStop(0, '#f6c7e6'); g.addColorStop(1, '#cfe3f7');
-    bc.fillStyle = g; bc.fillRect(0, 0, W, H);
-    var pad = 10 * s, iw = lastImg.naturalWidth || W, ih = lastImg.naturalHeight || H, f = Math.min((W - 2 * pad) / iw, (H - 2 * pad) / ih);
-    bc.drawImage(lastImg, (W - iw * f) / 2, (H - ih * f) / 2, iw * f, ih * f);
-    base = bc.getImageData(0, 0, W, H);
-    /* clothing mask: opaque pixels of the character that are not skin or hair (clothes, gloves, boots, straps) */
+    if (w.kind === 'quiet') {
+      var g = bc.createLinearGradient(0, 0, W * .35, H); g.addColorStop(0, '#f6c7e6'); g.addColorStop(1, '#cfe3f7');
+      bc.fillStyle = g; bc.fillRect(0, 0, W, H);
+      var pad = 10 * s, f = Math.min((W - 2 * pad) / iw, (H - 2 * pad) / ih);
+      dw = iw * f; dh = ih * f; dx = (W - dw) / 2; dy = (H - dh) / 2;
+    } else {
+      var f2 = Math.max(W / iw, H / ih); dw = iw * f2; dh = ih * f2; dx = (W - dw) * 0.56; dy = (H - dh) * 0.5;
+    }
+    bc.drawImage(img, dx, dy, dw, dh);
+    w.base = bc.getImageData(0, 0, W, H);
     var ic = document.createElement('canvas'); ic.width = W; ic.height = H; var icx = ic.getContext('2d');
-    icx.drawImage(lastImg, (W - iw * f) / 2, (H - ih * f) / 2, iw * f, ih * f);
+    icx.drawImage(img, dx, dy, dw, dh);
     var px = icx.getImageData(0, 0, W, H).data, top = H, bot = 0, i, x, y;
     for (y = 0; y < H; y++) for (x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { if (y < top) top = y; if (y > bot) bot = y; }
-    var cut = top + 0.16 * (bot - top);
-    mask = new Uint8Array(W * H);
+    var cut = top + 0.16 * (bot - top), mask = new Uint8Array(W * H);
     for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
       i = (y * W + x) * 4;
-      if (px[i + 3] < 40 || y < cut) continue;
-      var r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0, hue = 0;
-      if (mx !== mn) { var d = mx - mn; hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hue *= 60; if (hue < 0) hue += 360; }
-      var skin = hue >= 0 && hue <= 50 && s >= 0.12 && s <= 0.8 && v > 0.42;
-      if (!skin) mask[y * W + x] = 1;
+      if (px[i + 3] < 40) continue;
+      var q = hsv(px[i], px[i + 1], px[i + 2]), hue = q[0], sat = q[1], val = q[2], on = false;
+      if (w.kind === 'quiet') {
+        var skin = hue <= 50 && sat >= 0.12 && sat <= 0.8 && val > 0.42;
+        on = y >= cut && !skin;
+      } else {
+        var u = (x - dx) / dw, v = (y - dy) / dh;
+        if (u > 0.39 && u < 0.66 && v > 0.27 && v < 0.93) {
+          var tank = sat < 0.32 && val > 0.5, dark = val < 0.3, shorts = hue >= 28 && hue <= 55 && sat > 0.45 && val > 0.22 && val < 0.6, gold = hue >= 38 && hue <= 55 && sat > 0.7 && val > 0.5;
+          on = tank || dark || shorts || gold;
+        }
+      }
+      if (on) mask[y * W + x] = 1;
     }
+    w.mask = mask;
   }
-  function drawWarp(t, e) {
-    var W = warp.width, H = warp.height, src = base.data, out = wctx.createImageData(W, H), dst = out.data, n = spots.length;
-    var R = Math.max(W, H);
+  function drawWarp(w, t, e) {
+    var W = w.cv.width, H = w.cv.height, src = w.base.data, mask = w.mask, out = w.ctx.createImageData(W, H), dst = out.data, spots = w.spots, n = spots.length, R = Math.max(W, H);
     for (var y = 0; y < H; y++) {
       for (var x = 0; x < W; x++) {
         var sx = x, sy = y;
@@ -134,21 +156,24 @@
         }
       }
     }
-    wctx.putImageData(out, 0, 0);
+    w.ctx.putImageData(out, 0, 0);
   }
   function runWarp() {
     cancelAnimationFrame(anim);
-    spots = gazeSpots();
-    stage.classList.toggle('nowarp', spots.length < 3);
-    if (spots.length < 3) { warp.style.opacity = 0; return; }
-    if (!lastImg.complete || !lastImg.naturalWidth) { lastImg.addEventListener('load', runWarp, { once: true }); return; }
-    prepWarp(); warp.style.opacity = '';
+    var ready = warpers.every(function (w) { return w.img.complete && w.img.naturalWidth; });
+    if (!ready) { imgs[0].addEventListener('load', runWarp, { once: true }); imgs[imgs.length - 1].addEventListener('load', runWarp, { once: true }); return; }
+    var any = false;
+    warpers.forEach(function (w) { w.spots = pts.length >= 3 ? gazeSpots(w) : []; w.active = w.spots.length >= 3; if (w.active) { prepWarp(w); any = true; } w.cv.style.opacity = w.active ? '' : 0; });
+    stage.classList.toggle('nowarp', !any);
+    stage.classList.toggle('warp-lara', warpers[0].active);
+    stage.classList.toggle('warp-quiet', warpers[1].active);
+    if (!any) return;
     var t0 = performance.now(), dur = reduce ? 0 : 2600;
     (function frame(now) {
       var t = (now - t0) / 1000, e = dur ? Math.min(1, (now - t0) / dur) : 1; e = e * e * (3 - 2 * e);
-      drawWarp(t, e);
+      warpers.forEach(function (w) { if (w.active) drawWarp(w, t, e); });
       if (e < 1 && stage.classList.contains('s3')) anim = requestAnimationFrame(frame);
-      else if (stage.classList.contains('s3')) drawWarp(t, 1);
+      else if (stage.classList.contains('s3')) warpers.forEach(function (w) { if (w.active) drawWarp(w, t, 1); });
     })(t0);
   }
   var texts = {
