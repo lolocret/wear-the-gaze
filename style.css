@@ -463,6 +463,7 @@ footer .credits summary:hover{opacity:1}
 
 /* added from the research notes */
 #why .tag.sub{margin-top:48px}
+#fashion .tag.sub{margin-top:64px}
 .subh{font-size:clamp(26px,3.4vw,42px);line-height:1.1;margin-top:70px}
 .cards{display:grid;gap:14px;margin-top:26px}
 .cards.three{grid-template-columns:repeat(3,1fr)}
