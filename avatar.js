@@ -78,9 +78,20 @@ function init() {
     add(S(0.5), hair, [s * 0.52, 0.78, 0.3], [0.9, 0.6, 0.45], [0.5, 0, -s * 0.35]);
   }
   // pale horns
+  const horns = [];
   for (const s of [-1, 1]) {
-    add(new THREE.ConeGeometry(0.17, 0.66, 28), horn, [s * 0.6, 1.02, 0.12], null, [0.1, 0, -s * 0.42]);
+    horns.push(add(new THREE.ConeGeometry(0.17, 0.66, 28), horn, [s * 0.6, 1.02, 0.12], null, [0.1, 0, -s * 0.42]));
   }
+  // exaggerated hourglass body, only shown in the "Deformed avatars" section
+  const bodyG = new THREE.Group(); bodyG.scale.setScalar(0.001); bodyG.visible = false; av.add(bodyG);
+  const suit = M(0xee6f90, { roughness: 0.35, clearcoat: 0.8 });
+  add(S(1), suit, [0, -1.8, 0.05], [0.4, 0.75, 0.3], null, bodyG);        // waist
+  for (const s of [-1, 1]) {
+    add(S(1), suit, [s * 0.36, -1.45, 0.3], [0.34, 0.34, 0.34], null, bodyG);   // bust
+    add(S(1), skin, [s * 0.3, -3.15, 0.05], [0.3, 0.7, 0.3], null, bodyG);      // thighs
+  }
+  add(S(1), suit, [0, -2.5, 0.1], [0.82, 0.5, 0.48], null, bodyG);         // hips
+  add(S(1), skin, [0, -1.15, 0.2], [0.17, 0.3, 0.17], null, bodyG);        // neck
   // eyes that can open (hover on the word "viewer")
   const scleraM = M(0xffffff, { roughness: 0.25, clearcoat: 1 });
   const irisM = M(0x7a3b66, { roughness: 0.3, clearcoat: 1, emissive: 0x3a1230, emissiveIntensity: 0.25 });
@@ -129,6 +140,11 @@ function init() {
   }
   addEventListener('resize', resize); resize();
 
+  let sxT = 0, sx = 0;
+  const avSec = document.getElementById('avatars');
+  if (avSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => { sxT = es[0].isIntersecting ? 1 : 0; }, { threshold: 0.3 }).observe(avSec);
+  }
   let openT = 0, openC = 0, px = 0, py = 0;
   document.querySelectorAll('.viewer').forEach(el => {
     ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => { openT = 1; }));
@@ -146,8 +162,15 @@ function init() {
     const baseS = Math.min(0.95, ww * 0.34), endS = baseS * 0.3;
     const s = baseS + (endS - baseS) * p;
     const x0 = ww * 0.24, y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
-    av.scale.setScalar(s);
-    av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
+    sx += (sxT - sx) * 0.07;
+    const sxe = sx < 0.01 ? 0 : sx;
+    const s2 = s * (1 - 0.22 * sxe);
+    av.scale.setScalar(s2);
+    const lift = sxe * Math.max(0, 3.3 * s2 - 0.7);
+    av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + lift + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
+    bodyG.visible = sxe > 0; bodyG.scale.setScalar(Math.max(0.001, sxe));
+    bodyG.position.y = (1 - sxe) * 0.9;
+    horns.forEach((h, i) => { h.scale.y = 1 + 1.1 * sxe; h.position.y = 1.02 + 0.36 * sxe; });
     openC += (openT - openC) * 0.14;
     const spin = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
