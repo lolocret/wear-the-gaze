@@ -55,6 +55,19 @@
   addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, true); });
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
 
+  /* ---------- eyelids: the deck opens like eyes, and blinks now and then ---------- */
+  setTimeout(function () { document.body.classList.add('eyes-open'); }, 500);
+  var blinkOn = !reduce;
+  function blink() {
+    if (blinkOn && document.body.classList.contains('eyes-open') && cur !== EXP) {
+      document.body.classList.add('blink');
+      setTimeout(function () { document.body.classList.remove('blink'); }, 170);
+    }
+    setTimeout(blink, 9000 + Math.random() * 10000);
+  }
+  setTimeout(blink, 8000);
+  addEventListener('keydown', function (e) { if (e.key === 'b' || e.key === 'B') blinkOn = !blinkOn; });
+
   /* ---------- lightbox (Comme des Garcons) ---------- */
   var lb = $('#lb'), lbi = lb.querySelector('img');
   $$('.lbtn').forEach(function (b) { b.addEventListener('click', function () { lbi.src = b.dataset.lb || 'images/cdg-2.jpg'; lbi.alt = 'Comme des Garçons, Body Meets Dress, Spring 1997'; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add('on'); }); }); });
