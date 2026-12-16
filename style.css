@@ -320,8 +320,8 @@ footer{background:var(--ink)}
 /* hover preview on a word */
 .one.angle{position:relative}
 .peek{position:static;display:inline;cursor:help;text-decoration:underline dotted;text-underline-offset:4px;outline:none}
-.peek img{position:absolute;left:0;top:calc(100% + 14px);width:min(820px,calc(100vw - 80px));max-width:none;aspect-ratio:2/1;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(23,20,28,.28);opacity:0;pointer-events:none;transform:translateY(-8px) scale(.97);transition:opacity .25s,transform .25s;z-index:20}
-.peek:hover img,.peek:focus img{opacity:1;transform:none}
+.peek img{position:fixed;left:50%;top:50%;width:min(820px,calc(100vw - 60px));max-width:none;aspect-ratio:2/1;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(23,20,28,.28);opacity:0;pointer-events:none;transform:translate(-50%,-48%) scale(.97);transition:opacity .25s,transform .25s;z-index:20}
+.peek:hover img,.peek:focus img{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media print{.peek img{display:none}.peek{text-decoration:none}}
 
 .viewer{cursor:help;text-decoration:underline dotted;text-underline-offset:5px;outline:none}
