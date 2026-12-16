@@ -148,10 +148,12 @@ function init() {
     const x0 = ww * 0.24, y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
     av.scale.setScalar(s);
     av.position.set(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
-    av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
+    openC += (openT - openC) * 0.14;
+    const spin = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
+    const front = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
+    av.rotation.y = spin + (front - spin) * openC;
     av.rotation.x = 0.06;
     cv.style.zIndex = scrollY > 12 ? 6 : 0;
-    openC += (openT - openC) * 0.14;
     eyes.forEach(E => {
       const o = openC < 0.02 ? 0 : openC;
       E.openG.visible = o > 0;
