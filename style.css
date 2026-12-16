@@ -311,13 +311,18 @@ footer{background:var(--ink)}
 .say{font-size:clamp(24px,4vw,56px)!important;line-height:1.05!important}
 @media (prefers-reduced-motion:reduce){.steps button.next{animation:none}}
 
+/* step 3: warped avatar */
+.stage canvas#warp{mix-blend-mode:normal;opacity:0;transition:opacity .6s}
+.stage.s3 canvas#warp{opacity:1}
+.stage.s3 .stage__row img:last-child{opacity:0;transform:none}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
   .avatar3d{display:none!important}
-  .nav,.ctrl,.hint,.steps,.walk,.intro,.say,#heat{display:none!important}
+  .nav,.ctrl,.hint,.steps,.walk,.intro,.say,#heat,#warp{display:none!important}
   section,.dark,footer,#top{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;overflow:visible!important}
   .hero::before,.hero::after,.hero .wrap::before,.hero .wrap::after{display:none!important}
   .hero .meta span,.tag{background:none!important;padding:0!important}
