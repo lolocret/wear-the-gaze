@@ -179,7 +179,7 @@
   var texts = {
     1: 'Look at these bodies however you want.',
     2: 'This is where you looked.',
-    3: 'Now the clothes deform under your gaze.'
+    3: 'Now the clothes answer your gaze.'
   };
   function setStep(k) {
     stage.classList.remove('s1', 's2', 's3'); stage.classList.add('s' + k);

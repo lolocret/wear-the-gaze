@@ -60,4 +60,9 @@ body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight
 .slide .peek:hover .tip,.slide .peek:focus .tip{transform:none}
 .slide .peek .tip::before{left:46px;top:auto;bottom:-32px;width:24px;height:24px;box-shadow:none}
 .slide .peek .tip::after{left:30px;top:auto;bottom:-54px;width:13px;height:13px}
+.huge.soft{color:var(--ink2);margin-top:.1em}
+.refline{margin-top:24px}
+.refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}
+.s-tl .row6 .tile{max-height:34vh}
+.s-tl .one.under{margin-top:14px}
 @media (max-width:900px){.row6{grid-template-columns:repeat(3,1fr)}.row4{grid-template-columns:repeat(2,1fr)}.refgrid{grid-template-columns:1fr}.cyb{flex-direction:column}.slide{overflow-y:auto}}
