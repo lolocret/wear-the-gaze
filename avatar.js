@@ -203,7 +203,7 @@ function init() {
     const lift = sxe * Math.max(0, 3.3 * s2 - 0.7) * (1 - bigC);
     if (DECK && window.__deckN !== slideN) { slideN = window.__deckN; off.x = 0; off.y = 0; }
     av.position.set(x0 + (x1 - x0) * p + off.x, y0 + (y1 - y0) * p + lift + off.y + (reduce ? 0 : Math.sin(t * 1.2) * 0.05), 0);
-    av.position.x += (ww * 0.27 - av.position.x) * bigC; av.position.y += (-wh * 0.02 - av.position.y) * bigC;
+    av.position.x += (ww * 0.21 + off.x - av.position.x) * bigC; av.position.y += (-wh * 0.02 + off.y - av.position.y) * bigC;
     bodyG.visible = sxe > 0; bodyG.scale.setScalar(Math.max(0.001, sxe));
     bodyG.position.y = (1 - sxe) * 0.9;
     horns.forEach((h, i) => { h.scale.y = 1 + 1.1 * sxe; h.position.y = 1.02 + 0.36 * sxe; });
