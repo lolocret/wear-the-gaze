@@ -83,6 +83,8 @@ body.blink .lid.bot{transform:translateY(28%)}
 body.eyes-open .lidtxt{animation:none;opacity:0}
 .deck{filter:grayscale(1) brightness(.9);transition:filter 2.4s .3s}
 body.eyes-open .deck{filter:none}
+body.deckpage .avatar3d{transition:opacity 1.2s}
+body.deckpage:not(.eyes-open) .avatar3d{opacity:0}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
 .refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}
