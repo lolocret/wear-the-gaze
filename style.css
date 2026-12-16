@@ -325,6 +325,8 @@ footer{background:var(--ink)}
 
 .viewer{cursor:help;text-decoration:underline dotted;text-underline-offset:5px;outline:none}
 
+.viewer.gz{text-decoration:none;cursor:pointer}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
