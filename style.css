@@ -367,6 +367,12 @@ footer .credits{margin-top:14px}
 footer .credits summary{cursor:pointer;font-size:12px;opacity:.55;width:max-content}
 footer .credits summary:hover{opacity:1}
 
+.exp-limits{margin-top:26px;max-width:46em;opacity:0;transform:translateY(10px);transition:opacity .6s .4s,transform .6s .4s;pointer-events:none}
+.stage.s3~.exp-limits{opacity:1;transform:none;pointer-events:auto}
+.exp-limits .tag{background:none;padding:0;margin-bottom:8px}
+.exp-limits ul{list-style:none;border-top:1px solid var(--line)}
+.exp-limits li{padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.4vw,18px);line-height:1.45}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
@@ -374,6 +380,7 @@ footer .credits summary:hover{opacity:1}
   html,body{background:#fff!important;color:#000!important;font-size:12pt;overflow:visible}
   .avatar3d{display:none!important}
   .nav,.ctrl,.hint,.steps,.walk,.intro,.say,#heat,.warp{display:none!important}
+  .exp-limits{opacity:1!important;transform:none!important}
   section,.dark,footer,#top{background:#fff!important;color:#000!important;padding:0!important;min-height:0!important;margin:0!important;border-radius:0!important;overflow:visible!important}
   .hero::before,.hero::after,.hero .wrap::before,.hero .wrap::after{display:none!important}
   .hero .meta span,.tag{background:none!important;padding:0!important}
