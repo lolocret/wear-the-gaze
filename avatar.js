@@ -193,7 +193,7 @@ function init() {
     const p = ease(Math.min(1, Math.max(0, SY / (innerHeight * 0.85))));
     const baseS = Math.min(0.95, ww * 0.34) * (DECK ? 0.9 : 1), endS = baseS * 0.3;
     const s = baseS + (endS - baseS) * p;
-    const x0 = ww * 0.24, y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
+    const x0 = ww * (DECK ? 0.29 : 0.24), y0 = -wh * 0.02, x1 = ww / 2 - 0.8, y1 = -wh / 2 + 0.85;
     sx += (sxT - sx) * 0.07;
     const sxe = sx < 0.01 ? 0 : sx;
     const s2 = s * (1 - 0.22 * sxe);
