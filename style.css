@@ -363,6 +363,10 @@ footer{background:var(--ink)}
 @media (max-width:760px){.refs .cdg-strip img{height:190px}}
 @media print{.cdg-strip{display:none}}
 
+footer .credits{margin-top:14px}
+footer .credits summary{cursor:pointer;font-size:12px;opacity:.55;width:max-content}
+footer .credits summary:hover{opacity:1}
+
 /* print / PDF export */
 @media print{
   @page{size:A4;margin:14mm}
