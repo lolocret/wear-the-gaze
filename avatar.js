@@ -147,8 +147,11 @@ function init() {
   }
   let openT = 0, openC = 0, px = 0, py = 0;
   document.querySelectorAll('.viewer').forEach(el => {
+    let latched = false;
     ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => { openT = 1; }));
-    ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { openT = 0; }));
+    ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { if (!latched) openT = 0; }));
+    el.addEventListener('click', () => { latched = !latched; openT = latched ? 1 : 0; });
+    addEventListener('hashchange', () => { latched = false; openT = 0; });
   });
   addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
