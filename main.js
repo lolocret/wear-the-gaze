@@ -102,11 +102,11 @@
       for (var x = 0; x < W; x++) {
         var sx = x, sy = y;
         for (var i = 0; i < n; i++) {
-          var sp = spots[i], dx = x - sp.x * W, dy = y - sp.y * H, r = R * (0.13 + 0.14 * sp.w), d2 = dx * dx + dy * dy;
+          var sp = spots[i], dx = x - sp.x * W, dy = y - sp.y * H, r = R * (0.12 + 0.12 * sp.w), d2 = dx * dx + dy * dy;
           if (d2 < r * r) {
-            var d = Math.sqrt(d2) || 1, f = 1 - d2 / (r * r), k = (0.35 + 0.45 * sp.w) * e * f;
+            var d = Math.sqrt(d2) || 1, f = 1 - d2 / (r * r), k = (0.17 + 0.23 * sp.w) * e * f;
             sx -= dx * k; sy -= dy * k;
-            var rip = Math.sin(d * 0.16 - t * 5) * 3.2 * f * e;
+            var rip = Math.sin(d * 0.16 - t * 5) * 2.2 * f * e;
             sx += dx / d * rip; sy += dy / d * rip;
           }
         }
