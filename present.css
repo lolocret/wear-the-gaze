@@ -94,6 +94,7 @@ body.deckpage:not(.eyes-open) .avatar3d{opacity:0}
 .s-bianca.s-turn .rnimg{height:60vh;top:14vh;right:6vw}
 .slide .mid.quote{font-size:clamp(26px,min(3.1vw,5.4vh),50px);line-height:1.08;max-width:19em}
 .source{margin-top:14px;font-size:clamp(14px,1.2vw,18px);font-weight:700;color:var(--ink2)}
+.s-end .huge.endq{font-size:clamp(36px,min(5vw,9vh),90px);line-height:1.04;max-width:10em}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
 .refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}
