@@ -66,7 +66,7 @@ body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight
 .biglist.big li{font-size:clamp(18px,min(2.1vw,3.8vh),32px);font-weight:500}
 .biglist.big li b{font-weight:800}
 .biglist.big.sm{max-width:56em}
-.biglist.big.sm li{font-size:clamp(15px,min(1.55vw,2.8vh),24px);padding:clamp(6px,1.2vh,12px) 0}
+.biglist.big.sm li{font-size:clamp(17px,min(1.95vw,3.5vh),30px);padding:clamp(8px,1.6vh,16px) 0}
 .row6 .tile img[src*=quiet]{transform:scale(1.15);transform-origin:50% 35%}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
