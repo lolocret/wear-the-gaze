@@ -67,7 +67,7 @@
   });
 
   /* step 3: the last avatar's clothes deform where the visitor looked */
-  var lastImg = $('.stage__row img:last-child'), warp = document.createElement('canvas'), wctx = warp.getContext('2d'), base = null, anim = 0, spots = [];
+  var lastImg = $('.stage__row img:last-child'), warp = document.createElement('canvas'), wctx = warp.getContext('2d'), base = null, mask = null, anim = 0, spots = [];
   warp.id = 'warp'; stage.insertBefore(warp, cv);
   function gazeSpots() {
     var sr = stage.getBoundingClientRect(), ir = lastImg.getBoundingClientRect(), cell = 36, bins = {}, out = [];
@@ -94,6 +94,21 @@
     var pad = 10 * s, iw = lastImg.naturalWidth || W, ih = lastImg.naturalHeight || H, f = Math.min((W - 2 * pad) / iw, (H - 2 * pad) / ih);
     bc.drawImage(lastImg, (W - iw * f) / 2, (H - ih * f) / 2, iw * f, ih * f);
     base = bc.getImageData(0, 0, W, H);
+    /* clothing mask: opaque pixels of the character that are not skin or hair (clothes, gloves, boots, straps) */
+    var ic = document.createElement('canvas'); ic.width = W; ic.height = H; var icx = ic.getContext('2d');
+    icx.drawImage(lastImg, (W - iw * f) / 2, (H - ih * f) / 2, iw * f, ih * f);
+    var px = icx.getImageData(0, 0, W, H).data, top = H, bot = 0, i, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { if (y < top) top = y; if (y > bot) bot = y; }
+    var cut = top + 0.16 * (bot - top);
+    mask = new Uint8Array(W * H);
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      i = (y * W + x) * 4;
+      if (px[i + 3] < 40 || y < cut) continue;
+      var r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0, hue = 0;
+      if (mx !== mn) { var d = mx - mn; hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hue *= 60; if (hue < 0) hue += 360; }
+      var skin = hue >= 0 && hue <= 50 && s >= 0.12 && s <= 0.8 && v > 0.42;
+      if (!skin) mask[y * W + x] = 1;
+    }
   }
   function drawWarp(t, e) {
     var W = warp.width, H = warp.height, src = base.data, out = wctx.createImageData(W, H), dst = out.data, n = spots.length;
@@ -104,13 +119,14 @@
         for (var i = 0; i < n; i++) {
           var sp = spots[i], dx = x - sp.x * W, dy = y - sp.y * H, r = R * (0.12 + 0.12 * sp.w), d2 = dx * dx + dy * dy;
           if (d2 < r * r) {
-            var d = Math.sqrt(d2) || 1, f = 1 - d2 / (r * r), k = (0.17 + 0.23 * sp.w) * e * f;
+            var d = Math.sqrt(d2) || 1, f = 1 - d2 / (r * r), k = (0.24 + 0.32 * sp.w) * e * f;
             sx -= dx * k; sy -= dy * k;
-            var rip = Math.sin(d * 0.16 - t * 5) * 2.2 * f * e;
+            var rip = Math.sin(d * 0.16 - t * 5) * 3 * f * e;
             sx += dx / d * rip; sy += dy / d * rip;
           }
         }
         sx = sx < 0 ? 0 : sx > W - 1 ? W - 1 : sx; sy = sy < 0 ? 0 : sy > H - 1 ? H - 1 : sy;
+        if (!mask[y * W + x] || !mask[(sy | 0) * W + (sx | 0)]) { sx = x; sy = y; }
         var x0 = sx | 0, y0 = sy | 0, x1 = x0 + 1 < W ? x0 + 1 : x0, y1 = y0 + 1 < H ? y0 + 1 : y0, fx = sx - x0, fy = sy - y0, o = (y * W + x) * 4;
         for (var c = 0; c < 4; c++) {
           var a = src[(y0 * W + x0) * 4 + c], b2 = src[(y0 * W + x1) * 4 + c], c2 = src[(y1 * W + x0) * 4 + c], d3 = src[(y1 * W + x1) * 4 + c];
