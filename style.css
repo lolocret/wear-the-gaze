@@ -315,6 +315,7 @@ footer{background:var(--ink)}
 .stage canvas#warp{mix-blend-mode:normal;opacity:0;transition:opacity .6s}
 .stage.s3 canvas#warp{opacity:1}
 .stage.s3 .stage__row img:last-child{opacity:0;transform:none}
+.stage.s3.nowarp .stage__row img:last-child{opacity:1}
 
 /* print / PDF export */
 @media print{
