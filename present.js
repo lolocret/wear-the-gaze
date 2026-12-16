@@ -4,12 +4,24 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- deck navigation ---------- */
-  var slides = $$('.slide'), N = slides.length, cur = 0, bar = $('#bar'), hud = $('#hud');
+  var blinkOn = !reduce;
+  var slides = $$('.slide'), N = slides.length, cur = -1, bar = $('#bar'), hud = $('#hud');
   var EXP = slides.findIndex(function (s) { return s.classList.contains('s-exp'); });
   var deckY = 0, deckTarget = 0;
   window.__deckY = 0; window.__deckSx = 0;
   function go(i, fromHash) {
-    i = Math.max(0, Math.min(N - 1, i)); cur = i;
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === cur && !fromHash) return;
+    if (!fromHash && blinkOn && document.body.classList.contains('eyes-open')) {
+      cur = i; document.body.classList.add('blink');
+      clearTimeout(go.t); go.t = setTimeout(function () { show(i, false); }, 140);
+      clearTimeout(go.u); go.u = setTimeout(function () { document.body.classList.remove('blink'); }, 300);
+      return;
+    }
+    show(i, fromHash);
+  }
+  function show(i, fromHash) {
+    cur = i;
     slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
     document.body.style.setProperty('--bg', slides[i].dataset.bg);
     bar.style.width = ((i + 1) / N * 100) + '%';
@@ -74,15 +86,7 @@
 
   /* ---------- eyelids: the deck opens like eyes, and blinks now and then ---------- */
   setTimeout(function () { document.body.classList.add('eyes-open'); }, reduce ? 300 : 3200);
-  var blinkOn = !reduce;
-  function blink() {
-    if (blinkOn && document.body.classList.contains('eyes-open') && cur !== EXP) {
-      document.body.classList.add('blink');
-      setTimeout(function () { document.body.classList.remove('blink'); }, 170);
-    }
-    setTimeout(blink, 9000 + Math.random() * 10000);
-  }
-  setTimeout(blink, 8000);
+  setTimeout(function () { document.body.classList.add('fast'); }, 3200 + 1600);
   addEventListener('keydown', function (e) { if (e.key === 'b' || e.key === 'B') blinkOn = !blinkOn; });
 
   /* ---------- lightbox (Comme des Garcons) ---------- */
