@@ -55,6 +55,23 @@
   addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1, true); });
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
 
+  /* eyelashes along the lid edges */
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', polys = '';
+    for (var i = 0; i <= 64; i++) {
+      var u = i / 64, x = u * 1100;
+      var t = (550 - x) / 550, y = 570 + 110 * Math.sqrt(Math.max(0, 1 - t * t));
+      var edge = Math.abs(t), len = 38 + 46 * Math.pow(1 - edge, 0.8) * (0.7 + 0.3 * Math.sin(i * 2.7));
+      var sway = (x < 550 ? -1 : 1) * (6 + 22 * edge) + (Math.sin(i * 1.9) * 5);
+      var tx = x + sway, ty = y + len;
+      polys += '<polygon points="' + (x - 2.8) + ',' + (y - 4) + ' ' + (x + 2.8) + ',' + (y - 4) + ' ' + tx + ',' + ty + '"/>';
+    }
+    ['lidT', 'lidB'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.innerHTML = '<svg xmlns="' + NS + '" viewBox="0 0 1100 680" preserveAspectRatio="none">' + polys + '</svg>';
+    });
+  })();
+
   /* ---------- eyelids: the deck opens like eyes, and blinks now and then ---------- */
   setTimeout(function () { document.body.classList.add('eyes-open'); }, reduce ? 300 : 3200);
   var blinkOn = !reduce;
