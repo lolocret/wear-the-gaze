@@ -56,5 +56,9 @@ body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight
 .s-end .in{text-align:left}
 .hud{position:fixed;right:30px;bottom:18px;z-index:20;font-size:14px;font-weight:800;color:var(--ink2)}
 .bar{position:fixed;left:0;bottom:0;height:5px;background:var(--hot);z-index:20;transition:width .45s var(--ease)}
-.peek .tip{z-index:30}
+.slide .peek .tip{z-index:30;left:4%;top:calc(100% + 30px);width:min(760px,86vw);transform:translateY(-8px) scale(.96);transform-origin:top left;font-size:clamp(17px,1.7vw,24px);border-radius:48px}
+.slide .peek:hover .tip,.slide .peek:focus .tip{transform:none}
+.slide .peek .tip::before,.slide .peek .tip::after{left:auto;top:-26px;right:auto}
+.slide .peek .tip::before{left:38px;top:-30px;width:24px;height:24px;box-shadow:none}
+.slide .peek .tip::after{left:22px;top:-52px;width:13px;height:13px}
 @media (max-width:900px){.row6{grid-template-columns:repeat(3,1fr)}.row4{grid-template-columns:repeat(2,1fr)}.refgrid{grid-template-columns:1fr}.cyb{flex-direction:column}.slide{overflow-y:auto}}
