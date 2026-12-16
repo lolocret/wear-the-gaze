@@ -67,7 +67,6 @@ body.deckpage{background:var(--bg,#e9eefb);transition:background .8s;font-weight
 .biglist.big li b{font-weight:800}
 .biglist.big.sm{max-width:56em}
 .biglist.big.sm li{font-size:clamp(17px,min(1.95vw,3.5vh),30px);padding:clamp(8px,1.6vh,16px) 0}
-.row6 .tile img[src*=quiet]{transform:scale(1.15);transform-origin:50% 35%}
 .pref .cdg-pop{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-height:82vh;max-width:82vw;border-radius:26px;box-shadow:0 40px 120px rgba(40,30,70,.4);z-index:60;pointer-events:none}
 .pref:hover .cdg-pop{display:block}
 .s-end .huge{font-size:clamp(40px,min(6.4vw,12vh),110px)}
