@@ -81,11 +81,24 @@ function init() {
   for (const s of [-1, 1]) {
     add(new THREE.ConeGeometry(0.17, 0.66, 28), horn, [s * 0.6, 1.02, 0.12], null, [0.1, 0, -s * 0.42]);
   }
+  // eyes that can open (hover on the word "viewer")
+  const scleraM = M(0xffffff, { roughness: 0.25, clearcoat: 1 });
+  const irisM = M(0x7a3b66, { roughness: 0.3, clearcoat: 1, emissive: 0x3a1230, emissiveIntensity: 0.25 });
+  const pupilM = M(0x1b0c1c, { roughness: 0.3 });
+  const glintM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const eyes = [];
   // face
   for (const s of [-1, 1]) {
     const eye = new THREE.Group(); eye.position.set(s * 0.38, 0.03, 0.83); eye.rotation.y = s * 0.38; av.add(eye);
     const sh = add(new THREE.PlaneGeometry(0.8, 0.42), lidShade, [0, -0.02, 0.085], null, [0, 0, s * 0.1], eye); sh.renderOrder = 2;
-    add(new THREE.TorusGeometry(0.2, 0.014, 8, 28, Math.PI), lineM, [0, 0.05, 0.1], [1, 0.45, 1], [0, 0, Math.PI + s * 0.1], eye);
+    const closedLine = add(new THREE.TorusGeometry(0.2, 0.014, 8, 28, Math.PI), lineM, [0, 0.05, 0.1], [1, 0.45, 1], [0, 0, Math.PI + s * 0.1], eye);
+    const openG = new THREE.Group(); openG.position.set(0, 0.0, 0.1); openG.visible = false; eye.add(openG);
+    add(S(1), scleraM, [0, 0, 0], [0.22, 0.15, 0.03], null, openG);
+    const irisG = new THREE.Group(); openG.add(irisG);
+    add(S(1), irisM, [0, 0, 0.022], [0.115, 0.115, 0.02], null, irisG);
+    add(S(1), pupilM, [0, 0, 0.036], [0.06, 0.06, 0.012], null, irisG);
+    add(S(1), glintM, [0.04, 0.04, 0.045], [0.022, 0.022, 0.008], null, irisG);
+    eyes.push({ openG, irisG, closedLine, sh });
     // soft white feathery lashes at the outer corner: [angle deg, length, half-width, curl]
     const lashes = [[-38, 0.2, 0.011, 0.03], [-24, 0.28, 0.013, 0.03], [-10, 0.34, 0.015, 0.035], [4, 0.4, 0.016, 0.04], [18, 0.38, 0.015, 0.04], [32, 0.32, 0.013, 0.035], [46, 0.26, 0.012, 0.03], [58, 0.2, 0.01, 0.03]];
     lashes.forEach(([deg, len, w, curl]) => {
@@ -116,6 +129,13 @@ function init() {
   }
   addEventListener('resize', resize); resize();
 
+  let openT = 0, openC = 0, px = 0, py = 0;
+  document.querySelectorAll('.viewer').forEach(el => {
+    ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => { openT = 1; }));
+    ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { openT = 0; }));
+  });
+  addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
   let t0 = performance.now(), running = true;
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) loop(); });
   function loop() {
@@ -131,6 +151,15 @@ function init() {
     av.rotation.y = scrollY * 0.004 + (reduce ? 0 : Math.sin(t * 0.7) * 0.5 * (1 - p));
     av.rotation.x = 0.06;
     cv.style.zIndex = scrollY > 12 ? 6 : 0;
+    openC += (openT - openC) * 0.14;
+    eyes.forEach(E => {
+      const o = openC < 0.02 ? 0 : openC;
+      E.openG.visible = o > 0;
+      E.openG.scale.y = Math.max(0.001, o);
+      E.irisG.position.set(px * 0.06, -py * 0.04, 0);
+      E.closedLine.visible = o < 0.12;
+      E.sh.visible = o < 0.5;
+    });
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
