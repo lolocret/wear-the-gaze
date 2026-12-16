@@ -78,6 +78,11 @@ body.eyes-open .lid.bot{transform:translateY(102%)}
 body.blink .lid{transition-duration:.14s}
 body.blink .lid.top{transform:translateY(-28%)}
 body.blink .lid.bot{transform:translateY(28%)}
+.lidtxt{position:fixed;inset:0;display:grid;place-items:center;text-align:center;z-index:101;pointer-events:none;color:#fff;font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:1;font-size:clamp(36px,6.4vw,110px);opacity:0;animation:lidin 1.2s .3s forwards;transition:opacity .9s}
+@keyframes lidin{to{opacity:1}}
+body.eyes-open .lidtxt{animation:none;opacity:0}
+.deck{filter:grayscale(1) brightness(.9);transition:filter 2.4s .3s}
+body.eyes-open .deck{filter:none}
 .huge.soft{color:var(--ink2);margin-top:.1em}
 .refline{margin-top:24px}
 .refline .lbtn{font-size:clamp(14px,1.3vw,19px);font-weight:700;text-decoration:underline;color:var(--ink2)}

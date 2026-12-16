@@ -56,7 +56,7 @@
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
 
   /* ---------- eyelids: the deck opens like eyes, and blinks now and then ---------- */
-  setTimeout(function () { document.body.classList.add('eyes-open'); }, 500);
+  setTimeout(function () { document.body.classList.add('eyes-open'); }, reduce ? 300 : 3200);
   var blinkOn = !reduce;
   function blink() {
     if (blinkOn && document.body.classList.contains('eyes-open') && cur !== EXP) {
